@@ -14,7 +14,9 @@ class LegalCategories {
         'right-to-education',
         'safe-environment',
         'student-expression',
-        'consent-and-boundaries',
+        'anti-ragging-basics',
+        'anti-ragging-reporting',
+        'anti-ragging-policy',
       ],
     ),
     LegalCategory(
@@ -27,33 +29,86 @@ class LegalCategories {
         'equality-non-discrimination',
         'freedom-of-conscience',
         'fair-hearing',
-        'school-information-rights',
       ],
     ),
     LegalCategory(
-      id: 'education-rights',
-      title: 'Education Rights',
+      id: 'consumer-rights',
+      title: 'Consumer Rights',
+      description:
+          'Fair dealing, honest advertising and redressal when you buy goods or services.',
+      icon: Icons.shopping_bag_outlined,
+      topicIds: [
+        'consumer-rights-basics',
+        'online-consumer-rights',
+        'consumer-grievance-redressal',
+      ],
+    ),
+    LegalCategory(
+      id: 'women-and-child-rights',
+      title: 'Women and Child Rights',
+      description:
+          'Dignity, safety and protection from harassment, neglect and exploitation.',
+      icon: Icons.family_restroom_outlined,
+      topicIds: [
+        'child-protection-basics',
+        'reporting-child-harm',
+        'child-labour-and-exploitation',
+        'women-safety-campus',
+        'consent-and-boundaries',
+        'reporting-harassment',
+      ],
+    ),
+    LegalCategory(
+      id: 'cyber-safety-and-digital-rights',
+      title: 'Cyber Safety and Digital Rights',
+      description:
+          'Protecting your data, recognising scams and practising respectful digital citizenship.',
+      icon: Icons.wifi_protected_station_outlined,
+      topicIds: [
+        'privacy-and-data',
+        'safe-online-conduct',
+        'phishing-and-scams',
+        'digital-footprint',
+      ],
+    ),
+    LegalCategory(
+      id: 'education-laws',
+      title: 'Education Laws',
       description:
           'Fair access, inclusive support, transparent assessment and the right to learn.',
       icon: Icons.school_outlined,
       topicIds: [
         'inclusive-education',
         'fair-assessment',
-        'right-to-education',
         'school-information-rights',
+        'right-to-education',
       ],
     ),
     LegalCategory(
-      id: 'child-protection',
-      title: 'Child Protection',
+      id: 'workplace-rights',
+      title: 'Workplace Rights',
       description:
-          'Staying safe from harm, neglect and exploitation, and knowing how to report it.',
-      icon: Icons.health_and_safety_outlined,
+          'Fair pay, written expectations and safe redressal in internships and jobs.',
+      icon: Icons.business_center_outlined,
       topicIds: [
-        'child-protection-basics',
-        'reporting-child-harm',
-        'child-labour-and-exploitation',
-        'safe-environment',
+        'workplace-rights-basics',
+        'internships-and-fair-work',
+        'workplace-harassment-redressal',
+      ],
+    ),
+    LegalCategory(
+      id: 'legal-awareness-and-responsibilities',
+      title: 'Legal Awareness and Responsibilities',
+      description:
+          'Respecting others, academic honesty, safety rules, legal concepts and getting help.',
+      icon: Icons.balance_outlined,
+      topicIds: [
+        'respect-others',
+        'academic-honesty',
+        'school-rules-safety',
+        'rule-of-law',
+        'contracts-and-minors',
+        'legal-aid-and-helplines',
       ],
     ),
     LegalCategory(
@@ -69,19 +124,6 @@ class LegalCategories {
       ],
     ),
     LegalCategory(
-      id: 'cyber-safety',
-      title: 'Cyber Safety',
-      description:
-          'Protecting your data, recognising scams and practising respectful digital citizenship.',
-      icon: Icons.wifi_protected_station_outlined,
-      topicIds: [
-        'privacy-and-data',
-        'safe-online-conduct',
-        'phishing-and-scams',
-        'digital-footprint',
-      ],
-    ),
-    LegalCategory(
       id: 'anti-ragging',
       title: 'Anti-Ragging',
       description:
@@ -92,19 +134,6 @@ class LegalCategories {
         'anti-ragging-reporting',
         'anti-ragging-policy',
         'safe-environment',
-      ],
-    ),
-    LegalCategory(
-      id: 'student-responsibilities',
-      title: 'Student Responsibilities',
-      description:
-          'Respecting others, academic honesty, safety rules and speaking up responsibly.',
-      icon: Icons.volunteer_activism_outlined,
-      topicIds: [
-        'respect-others',
-        'academic-honesty',
-        'school-rules-safety',
-        'reporting-harassment',
       ],
     ),
   ];

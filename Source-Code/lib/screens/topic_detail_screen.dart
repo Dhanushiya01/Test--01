@@ -7,6 +7,7 @@ import '../widgets/definitions_card.dart';
 import '../widgets/detail_info_card.dart';
 import '../widgets/example_callout.dart';
 import '../widgets/key_points_card.dart';
+import '../widgets/official_sources_card.dart';
 import '../widgets/section_header.dart';
 import '../widgets/takeaways_card.dart';
 
@@ -16,17 +17,24 @@ class TopicDetailScreen extends StatelessWidget {
     required this.topic,
     required this.isBookmarked,
     required this.onToggleBookmark,
+    this.isCompleted = false,
+    this.onMarkCompleted,
+    this.onOpenRelatedTopic,
   });
 
   final Topic topic;
   final bool isBookmarked;
   final VoidCallback onToggleBookmark;
+  final bool isCompleted;
+  final VoidCallback? onMarkCompleted;
+  final ValueChanged<Topic>? onOpenRelatedTopic;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final extra = LegalDetailExtras.forTopic(topic);
+    final relatedTopics = LegalContent.relatedTopicsFor(topic);
 
     return Scaffold(
       body: CustomScrollView(
@@ -113,6 +121,61 @@ class TopicDetailScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       TakeawaysCard(takeaways: extra.takeaways),
+                      const SizedBox(height: 20),
+                      DetailInfoCard(
+                        title: 'What to do if a right is violated',
+                        icon: Icons.help_outline,
+                        items: LegalContent.remediesFor(topic),
+                      ),
+                      const SizedBox(height: 24),
+                      if (onMarkCompleted != null) ...[
+                        SizedBox(
+                          width: double.infinity,
+                          child: isCompleted
+                              ? OutlinedButton.icon(
+                                  onPressed: null,
+                                  icon: const Icon(Icons.task_alt),
+                                  label: const Text('Completed'),
+                                )
+                              : FilledButton.icon(
+                                  onPressed: onMarkCompleted,
+                                  icon: const Icon(Icons.task_alt_outlined),
+                                  label: const Text('Mark as completed'),
+                                ),
+                        ),
+                        const SizedBox(height: 24),
+                      ],
+                      SectionHeader(title: 'Related topics'),
+                      const SizedBox(height: 10),
+                      Card(
+                        clipBehavior: Clip.antiAlias,
+                        child: Column(
+                          children: [
+                            for (final related in relatedTopics) ...[
+                              ListTile(
+                                leading: Icon(related.category.icon,
+                                    color: colorScheme.primary),
+                                title: Text(related.title),
+                                subtitle: Text(related.category.label),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: onOpenRelatedTopic != null
+                                    ? () => onOpenRelatedTopic!(related)
+                                    : () => Navigator.of(context).push<void>(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) => TopicDetailScreen(
+                                              topic: related,
+                                              isBookmarked: false,
+                                              onToggleBookmark: () {},
+                                            ),
+                                          ),
+                                        ),
+                              ),
+                              if (related != relatedTopics.last)
+                                const Divider(height: 1),
+                            ],
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: 24),
                       SectionHeader(title: 'Related terms'),
                       const SizedBox(height: 10),
@@ -127,6 +190,9 @@ class TopicDetailScreen extends StatelessWidget {
                             ),
                         ],
                       ),
+                      const SizedBox(height: 20),
+                      OfficialSourcesCard(
+                          sources: LegalContent.sourcesFor(topic)),
                       const SizedBox(height: 28),
                       Container(
                         padding: const EdgeInsets.all(14),

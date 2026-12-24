@@ -142,6 +142,27 @@ class OfficialLegalSources {
       url: 'https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf',
       usedFor: 'Identity theft (s. 66C), cheating by personation using computer resource (s. 66D); s. 66A omitted',
     ),
+    OfficialLegalSource(
+      id: 'consumer-protection-act',
+      title: 'The Consumer Protection Act, 2019 (Act 35 of 2019)',
+      authority: 'Ministry of Law and Justice / India Code',
+      url: 'https://www.indiacode.nic.in/bitstream/123456789/15256/1/a2019-35.pdf',
+      usedFor: 'Consumer rights, unfair trade practices, District/State/National Commissions (ss. 34–35), CCPA (ss. 10–21), e-commerce measures (s. 94)',
+    ),
+    OfficialLegalSource(
+      id: 'posh-act',
+      title: 'The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (Act 14 of 2013)',
+      authority: 'Ministry of Law and Justice / India Code',
+      url: 'https://www.indiacode.nic.in/indiacode/bitstream/123456789/15309/1/sexual_harrasement.pdf',
+      usedFor: 'Definition of sexual harassment (s. 2(n)), Internal Complaints Committee (s. 4), Local Committee (s. 6), complaint timeline (s. 9)',
+    ),
+    OfficialLegalSource(
+      id: 'code-on-wages',
+      title: 'The Code on Wages, 2019 (Act 29 of 2019)',
+      authority: 'Ministry of Law and Justice / India Code',
+      url: 'https://www.indiacode.nic.in/handle/123456789/15793?view_type=browse',
+      usedFor: 'Prohibition of gender discrimination in wages (s. 3), minimum wages (s. 5), time limit and deductions (ss. 17–18), claims (s. 45)',
+    ),
   ];
 
   static const Map<String, OfficialLegalSource> byId = {

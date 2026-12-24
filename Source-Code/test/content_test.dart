@@ -26,10 +26,10 @@ void main() {
             reason: 'Category ${category.label} has too few topics');
       }
       expect(
-        LegalContent.byCategory(TopicCategory.values.first).length +
-            LegalContent.byCategory(TopicCategory.values[1]).length +
-            LegalContent.byCategory(TopicCategory.values[2]).length +
-            LegalContent.byCategory(TopicCategory.values[3]).length,
+        TopicCategory.values.fold<int>(
+          0,
+          (sum, category) => sum + LegalContent.byCategory(category).length,
+        ),
         LegalContent.topics.length,
       );
     });

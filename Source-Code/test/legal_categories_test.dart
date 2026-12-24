@@ -9,16 +9,18 @@ void main() {
   const expectedTitles = <String>[
     'Student Rights',
     'Fundamental Rights',
-    'Education Rights',
-    'Child Protection',
+    'Consumer Rights',
+    'Women and Child Rights',
+    'Cyber Safety and Digital Rights',
+    'Education Laws',
+    'Workplace Rights',
+    'Legal Awareness and Responsibilities',
     'Women Safety',
-    'Cyber Safety',
     'Anti-Ragging',
-    'Student Responsibilities',
   ];
 
   group('LegalCategories', () {
-    test('contains all eight required categories with complete metadata', () {
+    test('contains all required categories with complete metadata', () {
       final ids = <String>{};
       for (final category in LegalCategories.all) {
         expect(ids.add(category.id), isTrue, reason: 'Duplicate id: ${category.id}');
@@ -47,7 +49,7 @@ void main() {
     }
     expect(find.text('Explore by category'), findsOneWidget);
 
-    await tester.tap(find.text('Education Rights'));
+    await tester.tap(find.text('Education Laws'));
     await tester.pumpAndSettle();
 
     expect(find.text('Learning topics'), findsOneWidget);

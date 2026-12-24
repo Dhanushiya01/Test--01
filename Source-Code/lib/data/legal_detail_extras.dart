@@ -77,6 +77,18 @@ class LegalDetailExtras {
     category: 'Education Rights',
   );
 
+  static const List<GlossaryEntry> glossaryEntries = [
+    freedomOfExpression,
+    freedomOfConscience,
+    academicIntegrity,
+    negligence,
+    legalCapacity,
+    evidence,
+    confidentiality,
+    victimisation,
+    accessibility,
+  ];
+
   static const String provisionsNote =
       'Provision names differ by country, state and institution; check your '
       'local law or school policy for the exact rules that apply to you.';
@@ -641,6 +653,157 @@ class LegalDetailExtras {
         'Policies and helpline contacts should be visible',
         'Complaints deserve a fair, documented inquiry',
         'Students can ask to see the written policy',
+      ],
+    ),
+    'consumer-rights-basics': _extra(
+      definitionTerms: ['Deficiency of service', 'Unfair trade practice', 'Product liability'],
+      provisions: [
+        'Consumer Protection Act, 2019, s. 2(1)(d): definition of consumer',
+        'Consumer Protection Act, 2019, ss. 82–87: product liability',
+        'Unfair trade practices and misleading advertisement provisions',
+      ],
+      studentRights: [
+        'Goods and services that meet promised quality and safety',
+        'Protection against false or misleading claims',
+      ],
+      responsibilities: [
+        'Read key terms, warranty and return conditions before paying',
+        'Keep bills, invoices and dated communication',
+      ],
+      takeaways: [
+        'Personal-use purchases are generally covered; commercial purpose usually is not',
+        'Evidence makes a consumer dispute easier to resolve',
+        'Consumer redressal is separate from criminal prosecution',
+      ],
+    ),
+    'online-consumer-rights': _extra(
+      definitionTerms: ['E-commerce', 'Misleading advertisement', 'Refund'],
+      provisions: [
+        'Consumer Protection Act, 2019, s. 94: measures for e-commerce and direct selling',
+        'Consumer Protection Act, 2019, s. 21: false or misleading advertisements',
+        'Information Technology Act, 2000, ss. 66C and 66D for identity misuse and online cheating',
+      ],
+      studentRights: [
+        'Accurate product information and transparent pricing',
+        'Reasonable grievance and refund channels',
+      ],
+      responsibilities: [
+        'Check seller details and platform complaint options',
+        'Preserve screenshots of listings, ads and chats',
+      ],
+      takeaways: [
+        'Fake reviews and hidden charges can be unfair practices',
+        'Report payment fraud promptly to the platform and bank',
+        'Screenshots may be your only record once a listing changes',
+      ],
+    ),
+    'consumer-grievance-redressal': _extra(
+      definitionTerms: ['District Commission', 'Mediation', 'Grievance redressal'],
+      provisions: [
+        'Consumer Protection Act, 2019, ss. 28 and 34–35: District Commissions and complaints',
+        'Consumer Protection Act, 2019, ss. 42, 47–58: State and National Commissions and appeals',
+        'Consumer Protection Act, 2019, Chapter V: mediation',
+      ],
+      studentRights: [
+        'Access to a written consumer complaint process',
+        'Mediation and appeal options where applicable',
+      ],
+      responsibilities: [
+        'Contact the seller first and keep copies of your complaint',
+        'File within the applicable limitation period',
+      ],
+      takeaways: [
+        'District, State and National Commissions have different jurisdiction limits',
+        'Keep proof of purchase, defect and loss',
+        'Ask a qualified professional about your specific claim',
+      ],
+    ),
+    'workplace-rights-basics': _extra(
+      definitionTerms: ['Minimum wages', 'Gender pay discrimination', 'Wage period'],
+      provisions: [
+        'Code on Wages, 2019, s. 3: prohibition of gender discrimination in wages',
+        'Code on Wages, 2019, s. 5: minimum rate of wages',
+        'Code on Wages, 2019, ss. 17–18 and 45: payment timing, deductions and claims',
+      ],
+      studentRights: [
+        'Equal remuneration for the same work or work of a similar nature, subject to the Code',
+        'Clear pay slips and lawful deductions',
+      ],
+      responsibilities: [
+        'Clarify written terms before starting work',
+        'Record attendance, assignments and pay accurately',
+      ],
+      takeaways: [
+        'Exact applicability depends on the establishment, role and State rules',
+        'Unpaid wages and unlawful deductions have a statutory claims route',
+        'Written terms reduce misunderstanding',
+      ],
+    ),
+    'internships-and-fair-work': _extra(
+      definitionTerms: ['Trainee', 'Apprentice', 'Child labour'],
+      extraDefinitions: [evidence],
+      provisions: [
+        'POSH Act, 2013, s. 2(f): employee includes trainee and apprentice',
+        'Constitution, Article 24 and Article 21: protections against exploitation and for dignity',
+        'Child labour restrictions under relevant central and State laws',
+      ],
+      studentRights: [
+        'Written expectations for the internship or training',
+        'A safe environment free from harassment and exploitation',
+      ],
+      responsibilities: [
+        'Ask about stipend, hours, supervision and certificate conditions',
+        'Report unsafe or exploitative instructions to a trusted adult or authority',
+      ],
+      takeaways: [
+        'An internship is not automatically the same as an employment contract',
+        'POSH redressal can cover trainees and apprentices',
+        'A certificate should not be used to silence a complaint',
+      ],
+    ),
+    'workplace-harassment-redressal': _extra(
+      definitionTerms: ['Internal Complaints Committee', 'Local Committee', 'Confidentiality'],
+      extraDefinitions: [confidentiality, evidence],
+      provisions: [
+        'POSH Act, 2013, s. 2(n): definition of sexual harassment',
+        'POSH Act, 2013, ss. 4 and 6: Internal and Local Committees',
+        'POSH Act, 2013, s. 9: three-month complaint timeline with extension',
+        'Bharatiya Nyaya Sanhita, 2023, s. 75: sexual harassment offence',
+      ],
+      studentRights: [
+        'A committee and confidential inquiry process',
+        'Protection against retaliation for a good-faith complaint',
+      ],
+      responsibilities: [
+        'Preserve dated messages and identify witnesses safely',
+        'Use the designated complaint channel and timeline',
+      ],
+      takeaways: [
+        'Verbal conduct can amount to sexual harassment',
+        'Workplaces with 10 or more workers generally require an Internal Committee',
+        'Criminal remedies may apply in addition to workplace redressal',
+      ],
+    ),
+    'legal-aid-and-helplines': _extra(
+      definitionTerms: ['Legal aid', 'Article 39A', 'NCPCR'],
+      extraDefinitions: [evidence],
+      provisions: [
+        'Constitution, Article 39A: Directive Principle on free legal aid',
+        'Constitution, Article 32 and Article 226: constitutional remedies',
+        'NCPCR and statutory child protection mechanisms for child-related concerns',
+      ],
+      studentRights: [
+        'Access to guidance and, where eligible, legal aid',
+        'Protection and support when reporting harm',
+      ],
+      responsibilities: [
+        'Seek help early from a trusted adult or official channel',
+        'Keep documents and a dated account of events',
+      ],
+      takeaways: [
+        'Call emergency services first when there is immediate danger',
+        'Legal awareness is not a substitute for professional legal advice',
+        'Official bodies can explain the right forum for your situation',
       ],
     ),
   };

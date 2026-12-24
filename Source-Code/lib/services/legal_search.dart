@@ -17,7 +17,24 @@ class LegalSearch {
     'plagiarism',
     'child protection',
     'bullying',
+    'consumer rights',
+    'refund',
+    'online shopping',
+    'internship',
+    'workplace harassment',
+    'legal aid',
+    'internet shutdown',
+    'minimum wage',
   ];
+
+  static SearchResult resultForTopic(Topic topic) => SearchResult(
+        id: 'topic:${topic.id}',
+        kind: SearchResultKind.topic,
+        title: topic.title,
+        snippet: _snippet(topic.summary),
+        keywords: [topic.category.label, ...topic.relatedTerms],
+        topicId: topic.id,
+      );
 
   static List<SearchResult> search(String query) {
     final tokens = _tokens(query);
@@ -37,17 +54,7 @@ class LegalSearch {
         (topic.exampleBody, 1),
       ]);
       if (score > 0) {
-        matches.add((
-          score: score,
-          result: SearchResult(
-            id: 'topic:${topic.id}',
-            kind: SearchResultKind.topic,
-            title: topic.title,
-            snippet: _snippet(topic.summary),
-            keywords: [topic.category.label, ...topic.relatedTerms],
-            topicId: topic.id,
-          ),
-        ));
+        matches.add((score: score, result: resultForTopic(topic)));
       }
     }
 

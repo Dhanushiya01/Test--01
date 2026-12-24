@@ -52,6 +52,17 @@ class HomeScreen extends StatelessWidget {
       .whereType<Topic>()
       .toList(growable: false);
 
+  List<Topic> get _continueTopics {
+    final unfinished = _recentTopics
+        .where((topic) => !progress.completedTopicIds.contains(topic.id))
+        .toList(growable: false);
+    final ordered = <Topic>[
+      ...unfinished,
+      ..._recentTopics.where((topic) => !unfinished.contains(topic)),
+    ];
+    return ordered.take(3).toList(growable: false);
+  }
+
   int get _exploredCount =>
       {...progress.recentlyViewedIds, ...progress.completedTopicIds}
           .where((id) => LegalContent.byId(id) != null)
@@ -145,6 +156,60 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    TextField(
+                      readOnly: true,
+                      onTap: onOpenSearch,
+                      decoration: InputDecoration(
+                        hintText: 'Search legal topics, rights and definitions',
+                        prefixIcon: const Icon(Icons.search),
+                        filled: true,
+                        fillColor: colorScheme.surfaceContainerLow,
+                        contentPadding:
+                            const EdgeInsets.symmetric(vertical: 14),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Card(
+                      color: colorScheme.secondaryContainer,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.lightbulb_outline,
+                                size: 22,
+                                color: colorScheme.onSecondaryContainer),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Daily legal awareness tip',
+                                    style: textTheme.titleSmall?.copyWith(
+                                      color: colorScheme.onSecondaryContainer,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    LegalContent.dailyTipFor(DateTime.now()),
+                                    style: textTheme.bodyMedium?.copyWith(
+                                      color: colorScheme.onSecondaryContainer,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(18),
@@ -364,8 +429,45 @@ class HomeScreen extends StatelessWidget {
                         );
                       },
                     ),
-                    const SizedBox(height: 28),
-                    const SectionHeader(title: 'Recently viewed'),
+                     const SizedBox(height: 28),
+                     const SectionHeader(
+                       title: 'Continue learning',
+                       subtitle: 'Short lessons picked for your next step',
+                     ),
+                     const SizedBox(height: 12),
+                     if (_continueTopics.isEmpty)
+                       Text(
+                         'Open any topic to see it here for quick continuation.',
+                         style: textTheme.bodyMedium?.copyWith(
+                           color: colorScheme.onSurfaceVariant,
+                         ),
+                       )
+                     else
+                       LayoutBuilder(
+                         builder: (context, constraints) {
+                           final wide = constraints.maxWidth >= 600;
+                           return Wrap(
+                             spacing: 12,
+                             runSpacing: 12,
+                             children: [
+                               for (final topic in _continueTopics)
+                                 SizedBox(
+                                   width: wide
+                                       ? (constraints.maxWidth - 12) / 2
+                                       : constraints.maxWidth,
+                                   child: TopicCard(
+                                     topic: topic,
+                                     isBookmarked: progress.bookmarkedIds
+                                         .contains(topic.id),
+                                     onTap: () => _openTopic(topic),
+                                   ),
+                                 ),
+                             ],
+                           );
+                         },
+                       ),
+                     const SizedBox(height: 28),
+                     const SectionHeader(title: 'Recently viewed'),
                     const SizedBox(height: 12),
                     if (recentTopics.isEmpty)
                       Card(

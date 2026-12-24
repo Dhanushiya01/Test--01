@@ -18,12 +18,18 @@ class SearchScreen extends StatefulWidget {
     this.onOpenCategory,
     this.bookmarkedIds,
     this.onBookmarkToggled,
+    this.searchHistory = const <String>[],
+    this.onRecordSearch,
+    this.onClearSearchHistory,
   });
 
   final ValueChanged<Topic>? onOpenTopic;
   final ValueChanged<LegalCategory>? onOpenCategory;
   final Set<String>? bookmarkedIds;
   final ValueChanged<String>? onBookmarkToggled;
+  final List<String> searchHistory;
+  final ValueChanged<String>? onRecordSearch;
+  final VoidCallback? onClearSearchHistory;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -51,9 +57,15 @@ class _SearchScreenState extends State<SearchScreen> {
     _controller.selection =
         TextSelection.collapsed(offset: suggestion.length);
     setState(() => _query = suggestion);
+    _recordSearch(suggestion);
+  }
+
+  void _recordSearch(String query) {
+    if (query.trim().isNotEmpty) onRecordSearch?.call(query.trim());
   }
 
   void _openResult(BuildContext context, SearchResult result) {
+    _recordSearch(_query);
     if (result.kind == SearchResultKind.topic) {
       final topic = LegalContent.byId(result.topicId ?? '');
       if (topic == null) return;
@@ -128,6 +140,20 @@ class _SearchScreenState extends State<SearchScreen> {
     final results = LegalSearch.search(_query);
     final suggestions = LegalSearch.suggestions(_query);
     final hasQuery = _query.trim().isNotEmpty;
+    final topicResultIds = results
+        .where((result) => result.kind == SearchResultKind.topic)
+        .map((result) => result.topicId)
+        .whereType<String>()
+        .toList();
+    final firstTopicId = topicResultIds.isEmpty ? null : topicResultIds.first;
+    final primaryTopic =
+        firstTopicId == null ? null : LegalContent.byId(firstTopicId);
+    final relatedTopics = primaryTopic == null
+        ? const <Topic>[]
+        : LegalContent.relatedTopicsFor(primaryTopic)
+            .where((topic) => !topicResultIds.contains(topic.id))
+            .take(3)
+            .toList(growable: false);
 
     return Scaffold(
       body: CustomScrollView(
@@ -146,6 +172,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: TextField(
                     controller: _controller,
                     onChanged: _onChanged,
+                    onSubmitted: _recordSearch,
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: 'Search topics, definitions, rights, keywords…',
@@ -206,6 +233,32 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                           ],
                         ),
+                      if (!hasQuery && widget.searchHistory.isNotEmpty) ...[
+                        const SizedBox(height: 24),
+                        SectionHeader(
+                          title: 'Recent searches',
+                          subtitle: 'Saved on this device',
+                          trailing: TextButton(
+                            onPressed: () {
+                              widget.onClearSearchHistory?.call();
+                            },
+                            child: const Text('Clear history'),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final term in widget.searchHistory)
+                              ActionChip(
+                                avatar: const Icon(Icons.history, size: 16),
+                                label: Text(term),
+                                onPressed: () => _applySuggestion(term),
+                              ),
+                          ],
+                        ),
+                      ],
                       const SizedBox(height: 24),
                       if (hasQuery) ...[
                         SectionHeader(
@@ -315,7 +368,30 @@ class _SearchScreenState extends State<SearchScreen> {
                               ],
                             ],
                           ),
-                      ] else
+                      ],
+                      if (relatedTopics.isNotEmpty) ...[
+                        const SizedBox(height: 24),
+                        const SectionHeader(
+                          title: 'Related topics',
+                          subtitle: 'Explore connected learning',
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final topic in relatedTopics)
+                              ActionChip(
+                                label: Text(topic.title),
+                                onPressed: () => _openResult(
+                                  context,
+                                  LegalSearch.resultForTopic(topic),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                      if (!hasQuery)
                         Text(
                           'Search across ${LegalContent.topics.length} learning '
                           'topics, ${LegalGlossary.entries.length} legal '

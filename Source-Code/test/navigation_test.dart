@@ -62,7 +62,7 @@ void main() {
     await tester.tap(find.text('Reference'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Concise legal reference coming soon.'), findsOneWidget);
+    expect(find.text('Verified legal references'), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();

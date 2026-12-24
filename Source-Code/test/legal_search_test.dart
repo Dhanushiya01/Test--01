@@ -71,6 +71,16 @@ void main() {
     expect(find.text('Clear search'), findsWidgets);
   });
 
+  testWidgets('shows related topics for matching topic results', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: SearchScreen()));
+
+    await tester.enterText(find.byType(TextField), 'ragging');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Related topics'), findsOneWidget);
+    expect(find.byType(ActionChip), findsWidgets);
+  });
+
   testWidgets('tapping a definition result shows its explanation', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: SearchScreen()));
 

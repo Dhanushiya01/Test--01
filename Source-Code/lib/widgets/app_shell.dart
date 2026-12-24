@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/learning_progress.dart';
 import '../models/legal_category.dart';
+import '../services/progress_storage.dart';
 import '../models/topic.dart';
 import '../screens/bookmarks_screen.dart';
 import '../screens/category_topics_screen.dart';
@@ -22,10 +23,14 @@ class AppShell extends StatefulWidget {
     super.key,
     this.themeMode = ThemeMode.system,
     this.onThemeModeChanged,
+    this.store,
+    this.initialProgress = const LearningProgress(),
   });
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode>? onThemeModeChanged;
+  final LearningProgressStore? store;
+  final LearningProgress initialProgress;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -33,7 +38,29 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
-  LearningProgress _progress = const LearningProgress();
+  late LearningProgress _progress;
+  Future<void> _saveQueue = Future<void>.value();
+
+  LearningProgressStore get _store =>
+      widget.store ?? const InMemoryProgressStore();
+
+  @override
+  void initState() {
+    super.initState();
+    _progress = widget.initialProgress;
+    _loadProgress();
+  }
+
+  Future<void> _loadProgress() async {
+    final loaded = await _store.loadProgress();
+    if (!mounted) return;
+    setState(() => _progress = loaded);
+  }
+
+  void _updateProgress(LearningProgress next) {
+    setState(() => _progress = next);
+    _saveQueue = _saveQueue.then((_) => _store.saveProgress(next)).catchError((_) {});
+  }
 
   static const _destinations = <NavigationDestination>[
     NavigationDestination(
@@ -56,13 +83,23 @@ class _AppShellState extends State<AppShell> {
 
   void _goToTab(int index) => setState(() => _index = index);
 
-  void _recordView(Topic topic) {
-    setState(() => _progress = _progress.recordView(topic.id));
-  }
+  void _recordView(Topic topic) =>
+      _updateProgress(_progress.recordView(topic.id));
 
-  void _toggleBookmark(String topicId) {
-    setState(() => _progress = _progress.toggleBookmark(topicId));
-  }
+  void _toggleBookmark(String topicId) =>
+      _updateProgress(_progress.toggleBookmark(topicId));
+
+  void _markCompleted(String topicId) =>
+      _updateProgress(_progress.markCompleted(topicId));
+
+  void _recordSearch(String query) =>
+      _updateProgress(_progress.recordSearch(query));
+
+  void _clearSearchHistory() =>
+      _updateProgress(_progress.clearSearchHistory());
+
+  void _onQuizCompleted(String quizId, int score, int total) =>
+      _updateProgress(_progress.addQuizResult(score, total, quizId: quizId));
 
   void _openTopic(Topic topic) {
     _recordView(topic);
@@ -72,6 +109,9 @@ class _AppShellState extends State<AppShell> {
           topic: topic,
           isBookmarked: _progress.bookmarkedIds.contains(topic.id),
           onToggleBookmark: () => _toggleBookmark(topic.id),
+          isCompleted: _progress.completedTopicIds.contains(topic.id),
+          onMarkCompleted: () => _markCompleted(topic.id),
+          onOpenRelatedTopic: _openTopic,
         ),
       ),
     );
@@ -109,6 +149,9 @@ class _AppShellState extends State<AppShell> {
           onOpenCategory: _openCategory,
           bookmarkedIds: _progress.bookmarkedIds,
           onBookmarkToggled: _toggleBookmark,
+          searchHistory: _progress.searchHistory,
+          onRecordSearch: _recordSearch,
+          onClearSearchHistory: _clearSearchHistory,
         ),
       ),
     );
@@ -161,7 +204,10 @@ class _AppShellState extends State<AppShell> {
         onOpenCategories: _openCategories,
         onOpenSearch: _openSearch,
       ),
-      const QuizScreen(),
+      QuizScreen(
+        progress: _progress,
+        onQuizCompleted: _onQuizCompleted,
+      ),
       BookmarksScreen(
         bookmarkedIds: _progress.bookmarkedIds,
         onOpenTopic: _openTopic,
@@ -179,6 +225,7 @@ class _AppShellState extends State<AppShell> {
         onOpenStudentRights: _openStudentRights,
         onOpenFundamentalRights: _openFundamentalRights,
         onOpenStudentResponsibilities: _openStudentResponsibilities,
+        onClearSearchHistory: _clearSearchHistory,
       ),
     ];
 

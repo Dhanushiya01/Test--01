@@ -1,4 +1,5 @@
 import '../models/topic.dart';
+import 'official_legal_sources.dart';
 
 class LegalContent {
   static const String disclaimer =
@@ -275,7 +276,7 @@ class LegalContent {
     ),
     Topic(
       id: 'privacy-and-data',
-      category: TopicCategory.legalConcepts,
+      category: TopicCategory.cyberSafety,
       title: 'Privacy and Personal Data',
       summary: 'Your personal information deserves care, both offline and on school platforms.',
       explanation:
@@ -299,7 +300,7 @@ class LegalContent {
     ),
     Topic(
       id: 'inclusive-education',
-      category: TopicCategory.studentRights,
+      category: TopicCategory.educationLaws,
       title: 'Inclusive Education and Support',
       summary: 'Students with different abilities or needs have the right to learn with appropriate support.',
       explanation:
@@ -325,7 +326,7 @@ class LegalContent {
     ),
     Topic(
       id: 'fair-assessment',
-      category: TopicCategory.studentRights,
+      category: TopicCategory.educationLaws,
       title: 'Fair Assessment and Examinations',
       summary: 'Tests and grading should be transparent, consistent and free from bias.',
       explanation:
@@ -349,7 +350,7 @@ class LegalContent {
     ),
     Topic(
       id: 'school-information-rights',
-      category: TopicCategory.fundamentalRights,
+      category: TopicCategory.educationLaws,
       title: 'Information and Participation at School',
       summary: 'Students and families can ask about rules, records and decisions that affect them.',
       explanation:
@@ -374,7 +375,7 @@ class LegalContent {
     ),
     Topic(
       id: 'child-protection-basics',
-      category: TopicCategory.studentRights,
+      category: TopicCategory.womenAndChildRights,
       title: 'Child Protection: Your Right to Safety',
       summary: 'Children and young students have the right to be protected from harm, neglect and abuse.',
       explanation:
@@ -399,7 +400,7 @@ class LegalContent {
     ),
     Topic(
       id: 'reporting-child-harm',
-      category: TopicCategory.studentRights,
+      category: TopicCategory.womenAndChildRights,
       title: 'How to Report Concerns Safely',
       summary: 'Knowing where and how to report harm can help protect you or a friend.',
       explanation:
@@ -424,7 +425,7 @@ class LegalContent {
     ),
     Topic(
       id: 'child-labour-and-exploitation',
-      category: TopicCategory.fundamentalRights,
+      category: TopicCategory.womenAndChildRights,
       title: 'Protection from Exploitation and Child Labour',
       summary: 'Children should not be forced into harmful work, begging or dangerous activities.',
       explanation:
@@ -449,7 +450,7 @@ class LegalContent {
     ),
     Topic(
       id: 'women-safety-campus',
-      category: TopicCategory.studentRights,
+      category: TopicCategory.womenAndChildRights,
       title: 'Women’s Safety on Campus',
       summary: 'Everyone has the right to study and move around without gender-based intimidation or violence.',
       explanation:
@@ -474,7 +475,7 @@ class LegalContent {
     ),
     Topic(
       id: 'consent-and-boundaries',
-      category: TopicCategory.studentRights,
+      category: TopicCategory.womenAndChildRights,
       title: 'Consent, Boundaries and Respect',
       summary: 'Consent must be clear, voluntary and can be withdrawn at any time.',
       explanation:
@@ -499,7 +500,7 @@ class LegalContent {
     ),
     Topic(
       id: 'reporting-harassment',
-      category: TopicCategory.responsibilities,
+      category: TopicCategory.womenAndChildRights,
       title: 'Reporting Harassment and Standing Up Safely',
       summary: 'Documenting and reporting misconduct helps protect yourself and others.',
       explanation:
@@ -524,7 +525,7 @@ class LegalContent {
     ),
     Topic(
       id: 'safe-online-conduct',
-      category: TopicCategory.legalConcepts,
+      category: TopicCategory.cyberSafety,
       title: 'Safe Online Conduct and Digital Citizenship',
       summary: 'Your online actions have real-world consequences and should respect others.',
       explanation:
@@ -549,7 +550,7 @@ class LegalContent {
     ),
     Topic(
       id: 'phishing-and-scams',
-      category: TopicCategory.legalConcepts,
+      category: TopicCategory.cyberSafety,
       title: 'Phishing, Scams and Online Fraud',
       summary: 'Learn to spot fake messages and protect your accounts and money.',
       explanation:
@@ -575,7 +576,7 @@ class LegalContent {
     ),
     Topic(
       id: 'digital-footprint',
-      category: TopicCategory.legalConcepts,
+      category: TopicCategory.cyberSafety,
       title: 'Your Digital Footprint and Reputation',
       summary: 'What you post and share can follow you into further study and work.',
       explanation:
@@ -627,7 +628,7 @@ class LegalContent {
     ),
     Topic(
       id: 'anti-ragging-reporting',
-      category: TopicCategory.responsibilities,
+      category: TopicCategory.studentRights,
       title: 'Reporting Ragging and Protecting Peers',
       summary: 'Speak up early and help keep campuses safe for everyone.',
       explanation:
@@ -653,7 +654,7 @@ class LegalContent {
     ),
     Topic(
       id: 'anti-ragging-policy',
-      category: TopicCategory.legalConcepts,
+      category: TopicCategory.studentRights,
       title: 'Institutional Duties and Anti-Ragging Policies',
       summary: 'Schools and colleges are expected to prevent ragging and act on complaints.',
       explanation:
@@ -677,7 +678,256 @@ class LegalContent {
       relatedTerms: ['Duty of care', 'Due process', 'Institutional accountability'],
       readingMinutes: 4,
     ),
+    Topic(
+      id: 'consumer-rights-basics',
+      category: TopicCategory.consumerRights,
+      title: 'Consumer Rights When You Buy or Avail Services',
+      summary:
+          'When you buy goods or hire a service for personal use, the law gives you protection against defects, unfair terms and misleading claims.',
+      explanation:
+          'Under the Consumer Protection Act, 2019, a consumer is generally a person who buys goods or avails a service for consideration and not for resale or a commercial purpose. The Act protects against deficiency of service, unfair or restrictive trade practices, false or misleading advertisements and product liability. The protection is specific to consumer transactions and does not replace every contract or civil dispute.',
+      keyPoints: [
+        'Keep bills, order confirmations, warranty cards and screenshots.',
+        'A personal-use purchase is generally covered; commercial-purpose purchases are excluded except for self-employment livelihood.',
+        'Unfair contract terms and misleading advertisements can be challenged.',
+        'Product liability provisions deal with harm caused by defective goods or services.',
+      ],
+      exampleTitle: 'Example: A laptop that fails within a week',
+      exampleBody:
+          'A student buys a laptop for study and it stops working within a week. With the invoice, warranty and repair records, the student can ask the seller for repair, replacement or refund and, if unresolved, approach a Consumer Disputes Redressal Commission rather than treating it only as a private argument.',
+      relatedTerms: ['Deficiency of service', 'Unfair trade practice', 'Product liability'],
+      readingMinutes: 4,
+    ),
+    Topic(
+      id: 'online-consumer-rights',
+      category: TopicCategory.consumerRights,
+      title: 'Online Shopping and Digital Consumer Rights',
+      summary:
+          'E-commerce platforms, sellers and advertisers must not mislead you or use unfair practices.',
+      explanation:
+          'The Consumer Protection Act, 2019 covers goods and services bought online and includes measures to prevent unfair trade practices in e-commerce under Section 94. False or misleading advertisements can attract action by the Central Consumer Protection Authority under Section 21, and product liability provisions (Sections 82–87) address harm from defective products. Check the seller, price breakdown, return window and grievance contact before paying.',
+      keyPoints: [
+        'Fake discounts, fake reviews and non-disclosure of key information can be unfair trade practices.',
+        'Save screenshots of listings, advertisements and chat support before raising a complaint.',
+        'Return and refund rules depend on the product, seller terms and applicable e-commerce regulations.',
+        'Digital payment disputes should be reported promptly to the platform and bank.',
+      ],
+      exampleTitle: 'Example: A "student discount" that never existed',
+      exampleBody:
+          'An online shop displays a crossed-out original price and claims a 70% student discount, but the discounted price is the only price ever charged. Screenshot the listing, invoice and advertisements and use the platform grievance channel or the consumer redressal process.',
+      relatedTerms: ['E-commerce', 'Misleading advertisement', 'Refund'],
+      readingMinutes: 4,
+    ),
+    Topic(
+      id: 'consumer-grievance-redressal',
+      category: TopicCategory.consumerRights,
+      title: 'How to Raise a Consumer Complaint',
+      summary:
+          'Start with the seller, then use the official consumer dispute redressal commissions if the issue is not resolved.',
+      explanation:
+          'The Consumer Protection Act, 2019 establishes District, State and National Consumer Disputes Redressal Commissions. A consumer may file a complaint with the District Commission having jurisdiction, subject to pecuniary limits, and the law also provides for mediation. The Central Consumer Protection Authority can act against misleading advertisements and unfair trade practices affecting consumers generally.',
+      keyPoints: [
+        'Write to the seller or service provider first and keep a copy of your complaint.',
+        'Attach proof of purchase, communication, defect and any loss claimed.',
+        'District, State and National Commissions have different jurisdiction limits and appeal routes.',
+        'Consumer redressal is distinct from criminal complaints and from school disciplinary processes.',
+      ],
+      exampleTitle: 'Example: An unpaid course refund',
+      exampleBody:
+          'A student pays for an online course that is cancelled without notice. After a written refund request fails, the student collects the payment receipt, cancellation notice and messages and files a consumer complaint with the appropriate District Commission.',
+      relatedTerms: ['District Commission', 'Mediation', 'Grievance redressal'],
+      readingMinutes: 4,
+    ),
+    Topic(
+      id: 'workplace-rights-basics',
+      category: TopicCategory.workplaceRights,
+      title: 'Fair Pay and Basic Workplace Rights',
+      summary:
+          'Young workers and apprentices should know their pay, working hours and written terms.',
+      explanation:
+          'The Code on Wages, 2019 consolidates laws on minimum wages, payment of wages, bonus and related claims. Section 3 prohibits gender discrimination in wages for the same work or work of a similar nature, subject to the Code. Section 5 provides for minimum wages and Sections 17–18 deal with the time limit for payment and permitted deductions. Which exact protections apply can depend on the establishment, role and State rules.',
+      keyPoints: [
+        'Ask for written terms: role, pay, hours, leave and deduction rules.',
+        'Keep payslips, attendance records and messages about work and pay.',
+        'Unlawful deductions and delayed wages can be raised through the claims mechanism under Section 45.',
+        'Wage rights must be read with constitutional equality and non-discrimination protections.',
+      ],
+      exampleTitle: 'Example: Two workers paid differently for the same task',
+      exampleBody:
+          'Two interns do identical shifts and tasks, but one is paid less because of gender. Documenting the work assignments and pay records helps raise a discrimination concern under Section 3 of the Code on Wages with the employer or the appropriate authority.',
+      relatedTerms: ['Minimum wages', 'Gender pay discrimination', 'Wage period'],
+      readingMinutes: 5,
+    ),
+    Topic(
+      id: 'internships-and-fair-work',
+      category: TopicCategory.workplaceRights,
+      title: 'Internships, Trainees and Safe Work',
+      summary:
+          'Not every internship is an employment contract, but written expectations and safe conditions still matter.',
+      explanation:
+          'Students often take internships, apprenticeships or part-time work while studying. Whether a person is an employee, trainee or apprentice affects which labour rules apply. The POSH Act, 2013 defines employee broadly to include a trainee or apprentice for workplace sexual harassment redressal. Child labour laws restrict hazardous work and exploitation of children; ask a trusted adult or labour authority if you are unsure about your status.',
+      keyPoints: [
+        'Get the internship or work terms in writing before starting.',
+        'Clarify stipend, hours, leave, supervision, confidentiality and certificate conditions.',
+        'Unsafe tasks, threats or unpaid work beyond agreed terms should be reported to a trusted adult or authority.',
+        'A certificate or experience letter should not be withheld to silence a complaint.',
+      ],
+      exampleTitle: 'Example: An internship that quietly becomes full-time',
+      exampleBody:
+          'A student agrees to a three-week supervised internship but is later told to work full night shifts alone without extra pay. The student should document the original terms and new instructions, speak to a college coordinator or trusted adult and seek appropriate advice before continuing.',
+      relatedTerms: ['Trainee', 'Apprentice', 'Child labour'],
+      readingMinutes: 4,
+    ),
+    Topic(
+      id: 'workplace-harassment-redressal',
+      category: TopicCategory.workplaceRights,
+      title: 'Sexual Harassment Redressal at Work',
+      summary:
+          'The POSH Act, 2013 provides a complaints committee and timelines for workplace sexual harassment.',
+      explanation:
+          'The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 defines sexual harassment to include unwelcome physical contact, demand for sexual favours, sexually coloured remarks, showing pornography and other unwelcome conduct of a sexual nature. An employer generally must constitute an Internal Complaints Committee where 10 or more workers are employed; otherwise the Local Committee can receive complaints. Complaints are generally filed within three months, extendable in appropriate cases.',
+      keyPoints: [
+        'Workplace under the Act can include educational institutions, offices and work-related travel.',
+        'A woman of any age, employed or not, may be an aggrieved woman under Section 2(a).',
+        'The Act provides for confidentiality, inquiry timelines and protection against retaliation.',
+        'Criminal remedies under the BNS may also apply depending on the facts.',
+      ],
+      exampleTitle: 'Example: A senior repeatedly demands favours',
+      exampleBody:
+          'A trainee at a firm receives repeated messages requesting sexual favours linked to a recommendation letter. She saves the messages, identifies the Internal Complaints Committee or Local Committee and submits a written complaint within the applicable timeline.',
+      relatedTerms: ['Internal Complaints Committee', 'Local Committee', 'Confidentiality'],
+      readingMinutes: 5,
+    ),
+    Topic(
+      id: 'legal-aid-and-helplines',
+      category: TopicCategory.legalConcepts,
+      title: 'Getting Help: Legal Aid and Official Helplines',
+      summary:
+          'You do not have to face a legal problem alone; constitutional policy and public bodies provide routes to assistance.',
+      explanation:
+          'Article 39A of the Constitution directs the State to provide free legal aid to ensure that justice is not denied because of economic or other disabilities. In practice, Legal Services Authorities and public helplines can guide students and families on rights and complaints. For immediate danger, contact emergency services or a trusted adult first; for child-specific concerns, the NCPCR and child protection services are relevant.',
+      keyPoints: [
+        'In an emergency, prioritise safety and call local emergency services.',
+        'Tell a trusted teacher, parent, counsellor or guardian before escalating alone.',
+        'Keep dated notes, messages, bills and names of people involved.',
+        'Legal awareness is not legal advice: ask a qualified lawyer or official body about your specific case.',
+      ],
+      exampleTitle: 'Example: Knowing where to start',
+      exampleBody:
+          'A student is unsure whether a college penalty is fair. They write down what happened, collect the written notice, speak to a class teacher or grievance officer and ask about legal aid or a student helpline before deciding on any formal complaint.',
+      relatedTerms: ['Legal aid', 'Article 39A', 'NCPCR'],
+      readingMinutes: 3,
+    ),
   ];
+
+  static const Map<String, List<String>> _topicSourceIds = {
+    'right-to-education': ['rte', 'constitution', 'cpcr'],
+    'safe-environment': ['rte', 'bns', 'constitution'],
+    'student-expression': ['constitution'],
+    'equality-non-discrimination': ['constitution', 'ugc-equity', 'adr-2024'],
+    'freedom-of-conscience': ['constitution'],
+    'fair-hearing': ['constitution', 'maneka-gandhi', 'ugc-grievance'],
+    'respect-others': ['constitution', 'ugc-grievance', 'bns'],
+    'academic-honesty': ['ugc-integrity-2018', 'ugc-grievance-2023'],
+    'school-rules-safety': ['rte', 'ugc-ragging'],
+    'rule-of-law': ['constitution', 'maneka-gandhi'],
+    'contracts-and-minors': ['constitution'],
+    'privacy-and-data': ['dpdp', 'puttaswamy', 'constitution'],
+    'inclusive-education': ['rte', 'constitution'],
+    'fair-assessment': ['rte', 'ugc-grievance', 'ugc-grievance-2023'],
+    'school-information-rights': ['rte', 'constitution', 'ugc-grievance'],
+    'child-protection-basics': ['cpcr', 'pocso', 'constitution'],
+    'reporting-child-harm': ['cpcr', 'pocso', 'bns'],
+    'child-labour-and-exploitation': ['constitution', 'cpcr', 'rte'],
+    'women-safety-campus': ['vishaka', 'ugc-she', 'bns'],
+    'consent-and-boundaries': ['bns', 'pocso', 'constitution'],
+    'reporting-harassment': ['vishaka', 'ugc-she', 'posh-act', 'bns'],
+    'safe-online-conduct': ['it-act', 'bns', 'dpdp'],
+    'phishing-and-scams': ['it-act', 'consumer-protection-act'],
+    'digital-footprint': ['dpdp', 'it-act', 'puttaswamy'],
+    'anti-ragging-basics': ['ugc-ragging', 'rte', 'bns'],
+    'anti-ragging-reporting': ['ugc-ragging', 'ugc-grievance'],
+    'anti-ragging-policy': ['ugc-ragging', 'rte'],
+    'consumer-rights-basics': ['consumer-protection-act'],
+    'online-consumer-rights': ['consumer-protection-act', 'it-act'],
+    'consumer-grievance-redressal': ['consumer-protection-act'],
+    'workplace-rights-basics': ['code-on-wages', 'constitution'],
+    'internships-and-fair-work': ['posh-act', 'code-on-wages', 'cpcr'],
+    'workplace-harassment-redressal': ['posh-act', 'bns', 'constitution'],
+    'legal-aid-and-helplines': ['constitution', 'cpcr'],
+  };
+
+  static const List<String> dailyTips = [
+    'Under Article 21A and the RTE Act, free and compulsory education applies to children aged 6 to 14.',
+    'Article 14 permits reasonable classification; it does not require identical treatment in every situation.',
+    'The RTE Act, 2009 prohibits physical punishment and mental harassment in schools.',
+    'Under the DPDP Act, 2023, processing a child’s personal data generally needs verifiable parental or guardian consent.',
+    'UGC Academic Integrity Regulations, 2018 distinguish research plagiarism from routine classroom assignments.',
+    'Under the POSH Act, 2013, workplace sexual harassment includes verbal conduct and does not require physical contact.',
+    'Keep bills, screenshots and written notices: evidence helps when you raise a consumer or campus grievance.',
+    'Article 19(1)(f) was omitted by the 44th Amendment, 1979; property is now protected under Article 300A.',
+    'During an Emergency, Articles 20 and 21 cannot be suspended under Article 359(1).',
+    'Learna is for legal awareness, not legal advice; ask a qualified professional about your specific situation.',
+  ];
+
+  static List<String> sourceIdsFor(String topicId) =>
+      _topicSourceIds[topicId] ?? const <String>['constitution'];
+
+  static List<OfficialLegalSource> sourcesFor(Topic topic) => sourceIdsFor(topic.id)
+      .map(OfficialLegalSources.byId)
+      .whereType<OfficialLegalSource>()
+      .toList(growable: false);
+
+  static List<Topic> relatedTopicsFor(Topic topic) {
+    final related = topics
+        .where((candidate) =>
+            candidate.id != topic.id &&
+            (candidate.category == topic.category ||
+                candidate.relatedTerms
+                    .any((term) => topic.relatedTerms.contains(term))))
+        .toList(growable: false);
+    if (related.length >= 3) return related.take(3).toList(growable: false);
+    for (final candidate in topics) {
+      if (candidate.id == topic.id || related.contains(candidate)) continue;
+      related.add(candidate);
+      if (related.length >= 3) break;
+    }
+    return related.take(3).toList(growable: false);
+  }
+
+  static List<String> remediesFor(Topic topic) => switch (topic.category) {
+        TopicCategory.consumerRights => const [
+            'Document the bill, listing, defect and all communication.',
+            'Write to the seller or service provider and request a specific remedy.',
+            'Escalate to the appropriate Consumer Disputes Redressal Commission or CCPA where applicable.',
+            'Ask a qualified professional about your specific claim and limitation period.',
+          ],
+        TopicCategory.workplaceRights => const [
+            'Keep written terms, attendance, pay records and dated messages.',
+            'Raise the concern with a supervisor, HR or the Internal/Local Complaints Committee as appropriate.',
+            'Use the statutory claims or grievance mechanism that fits your role and location.',
+            'Seek help from a trusted adult or legal aid service if you face retaliation.',
+          ],
+        TopicCategory.cyberSafety => const [
+            'Do not delete evidence: preserve messages, links, usernames and screenshots.',
+            'Report the content to the platform and change compromised passwords.',
+            'Tell a trusted adult or teacher if you are being harassed or blackmailed.',
+            'Approach the police or appropriate authority when identity theft, fraud or threats are involved.',
+          ],
+        _ => const [
+            'Write down what happened, when and who was involved.',
+            'Save notices, messages, screenshots and witness details.',
+            'Speak to a trusted teacher, parent, counsellor or institutional grievance officer.',
+            'Escalate to the relevant statutory body or legal aid service if the issue remains unresolved.',
+          ],
+      };
+
+  static String dailyTipFor(DateTime date) {
+    final day = DateTime(date.year, date.month, date.day);
+    final epoch = DateTime(2024, 1, 1);
+    final index = day.difference(epoch).inDays.abs() % dailyTips.length;
+    return dailyTips[index];
+  }
 
   static List<Topic> byCategory(TopicCategory category) =>
       topics.where((topic) => topic.category == category).toList(growable: false);

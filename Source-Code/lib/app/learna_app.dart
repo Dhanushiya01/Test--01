@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../services/progress_storage.dart';
 import '../widgets/app_shell.dart';
 import 'theme.dart';
 
 class LearnaApp extends StatefulWidget {
-  const LearnaApp({super.key});
+  const LearnaApp({super.key, this.store});
+
+  final LearningProgressStore? store;
 
   @override
   State<LearnaApp> createState() => _LearnaAppState();
@@ -13,8 +16,24 @@ class LearnaApp extends StatefulWidget {
 class _LearnaAppState extends State<LearnaApp> {
   ThemeMode _themeMode = ThemeMode.system;
 
+  LearningProgressStore get _store =>
+      widget.store ?? const InMemoryProgressStore();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadThemeMode();
+  }
+
+  Future<void> _loadThemeMode() async {
+    final mode = await _store.loadThemeMode();
+    if (!mounted) return;
+    setState(() => _themeMode = mode);
+  }
+
   void _setThemeMode(ThemeMode mode) {
     setState(() => _themeMode = mode);
+    _store.saveThemeMode(mode);
   }
 
   @override
@@ -37,6 +56,7 @@ class _LearnaAppState extends State<LearnaApp> {
       home: AppShell(
         themeMode: _themeMode,
         onThemeModeChanged: _setThemeMode,
+        store: widget.store,
       ),
     );
   }

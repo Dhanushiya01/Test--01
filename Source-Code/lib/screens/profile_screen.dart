@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/legal_categories.dart';
 import '../data/legal_content.dart';
 import '../models/learning_progress.dart';
 import '../widgets/progress_summary_card.dart';
@@ -18,6 +19,7 @@ class ProfileScreen extends StatelessWidget {
     this.onOpenStudentRights,
     this.onOpenFundamentalRights,
     this.onOpenStudentResponsibilities,
+    this.onClearSearchHistory,
   });
 
   final LearningProgress progress;
@@ -30,6 +32,7 @@ class ProfileScreen extends StatelessWidget {
   final VoidCallback? onOpenStudentRights;
   final VoidCallback? onOpenFundamentalRights;
   final VoidCallback? onOpenStudentResponsibilities;
+  final VoidCallback? onClearSearchHistory;
 
   int get _exploredCount =>
       {...progress.recentlyViewedIds, ...progress.completedTopicIds}
@@ -128,6 +131,30 @@ class ProfileScreen extends StatelessWidget {
                         onThemeModeChanged?.call(selection.first);
                       },
                     ),
+                    if (progress.searchHistory.isNotEmpty) ...[
+                      const SizedBox(height: 28),
+                      SectionHeader(
+                        title: 'Recent searches',
+                        subtitle: 'Saved on this device',
+                        trailing: TextButton(
+                          onPressed: onClearSearchHistory,
+                          child: const Text('Clear history'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final term in progress.searchHistory)
+                            ActionChip(
+                              avatar: const Icon(Icons.history, size: 16),
+                              label: Text(term),
+                              onPressed: onOpenSearch,
+                            ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 28),
                     const SectionHeader(title: 'Explore more'),
                     const SizedBox(height: 12),
@@ -175,7 +202,8 @@ class ProfileScreen extends StatelessWidget {
                           ListTile(
                             leading: const Icon(Icons.category_outlined),
                             title: const Text('Legal categories'),
-                            subtitle: const Text('Browse all eight focus areas'),
+                            subtitle: Text(
+                                'Browse all ${LegalCategories.all.length} focus areas'),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: onOpenCategories,
                           ),
