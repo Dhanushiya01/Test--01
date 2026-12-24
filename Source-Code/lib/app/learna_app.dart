@@ -25,7 +25,19 @@ class _LearnaAppState extends State<LearnaApp> {
       theme: LearnaTheme.light(),
       darkTheme: LearnaTheme.dark(),
       themeMode: _themeMode,
-      home: AppShell(onThemeModeChanged: _setThemeMode),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.macOS: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
+        },
+      ),
+      home: AppShell(
+        themeMode: _themeMode,
+        onThemeModeChanged: _setThemeMode,
+      ),
     );
   }
 }

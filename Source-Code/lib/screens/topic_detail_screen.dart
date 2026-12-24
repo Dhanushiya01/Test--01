@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../data/legal_content.dart';
+import '../data/legal_detail_extras.dart';
 import '../models/topic.dart';
+import '../widgets/definitions_card.dart';
+import '../widgets/detail_info_card.dart';
 import '../widgets/example_callout.dart';
 import '../widgets/key_points_card.dart';
 import '../widgets/section_header.dart';
+import '../widgets/takeaways_card.dart';
 
 class TopicDetailScreen extends StatelessWidget {
   const TopicDetailScreen({
@@ -22,6 +26,7 @@ class TopicDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final extra = LegalDetailExtras.forTopic(topic);
 
     return Scaffold(
       body: CustomScrollView(
@@ -78,6 +83,27 @@ class TopicDetailScreen extends StatelessWidget {
                       Text(topic.explanation, style: textTheme.bodyLarge),
                       const SizedBox(height: 24),
                       KeyPointsCard(points: topic.keyPoints),
+                      const SizedBox(height: 20),
+                      DefinitionsCard(definitions: extra.definitions),
+                      const SizedBox(height: 20),
+                      DetailInfoCard(
+                        title: 'Relevant legal provisions',
+                        icon: Icons.gavel_outlined,
+                        items: extra.provisions,
+                        note: LegalDetailExtras.provisionsNote,
+                      ),
+                      const SizedBox(height: 20),
+                      DetailInfoCard(
+                        title: 'Student rights',
+                        icon: Icons.badge_outlined,
+                        items: extra.studentRights,
+                      ),
+                      const SizedBox(height: 20),
+                      DetailInfoCard(
+                        title: 'Responsibilities',
+                        icon: Icons.volunteer_activism_outlined,
+                        items: extra.responsibilities,
+                      ),
                       const SizedBox(height: 24),
                       SectionHeader(title: 'Learn from real life'),
                       const SizedBox(height: 10),
@@ -85,6 +111,8 @@ class TopicDetailScreen extends StatelessWidget {
                         title: topic.exampleTitle,
                         body: topic.exampleBody,
                       ),
+                      const SizedBox(height: 24),
+                      TakeawaysCard(takeaways: extra.takeaways),
                       const SizedBox(height: 24),
                       SectionHeader(title: 'Related terms'),
                       const SizedBox(height: 10),

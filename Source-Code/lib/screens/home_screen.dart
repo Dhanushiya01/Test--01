@@ -17,6 +17,8 @@ class HomeScreen extends StatelessWidget {
     this.onOpenTopic,
     this.onOpenCategories,
     this.onOpenSearch,
+    this.onOpenReference,
+    this.onOpenStudentRights,
     this.progress = const LearningProgress(),
   });
 
@@ -32,6 +34,8 @@ class HomeScreen extends StatelessWidget {
   final ValueChanged<Topic>? onOpenTopic;
   final VoidCallback? onOpenCategories;
   final VoidCallback? onOpenSearch;
+  final VoidCallback? onOpenReference;
+  final VoidCallback? onOpenStudentRights;
   final LearningProgress progress;
 
   List<Topic> get _featuredTopics => _featuredIds
@@ -71,11 +75,11 @@ class HomeScreen extends StatelessWidget {
           pinned: true,
           scrolledUnderElevation: 1,
           actions: [
-            if (widget.onOpenSearch != null)
+            if (onOpenSearch != null)
               IconButton(
                 tooltip: 'Search',
                 icon: const Icon(Icons.search),
-                onPressed: widget.onOpenSearch,
+                onPressed: onOpenSearch,
               ),
             IconButton(
               tooltip: 'Toggle theme',
@@ -136,6 +140,41 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    const SizedBox(height: 20),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.verified_user_outlined,
+                                    color: colorScheme.primary),
+                                const SizedBox(width: 8),
+                                Text('Student Rights module',
+                                    style: textTheme.titleMedium),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Seven plain-English chapters on education, '
+                              'equality, dignity, privacy, safety, '
+                              'non-discrimination and grievance procedures, '
+                              'with verified official Indian legal references.',
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.tonal(
+                              onPressed: onOpenStudentRights,
+                              child: const Text('Open Student Rights'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 24),
                     ProgressSummaryCard(
                       exploredCount: _exploredCount,
@@ -166,28 +205,30 @@ class HomeScreen extends StatelessWidget {
                             onTap: () => onNavigateToTab?.call(2),
                           ),
                           DashboardQuickCard(
+                            icon: Icons.bookmark_outlined,
+                            title: 'Bookmarks',
+                            subtitle: 'Revisit your saved lessons',
+                            onTap: () => onNavigateToTab?.call(3),
+                          ),
+                          DashboardQuickCard(
                             icon: Icons.gavel_outlined,
                             title: 'Reference',
                             subtitle: 'Concise terms and quick lookups',
-                            onTap: () => onNavigateToTab?.call(3),
+                            onTap: onOpenReference,
                           ),
                         ];
-                        if (constraints.maxWidth >= 600) {
-                          return Row(
-                            children: [
-                              for (var i = 0; i < cards.length; i++) ...[
-                                if (i > 0) const SizedBox(width: 12),
-                                Expanded(child: cards[i]),
-                              ],
-                            ],
-                          );
-                        }
-                        return Column(
+                        final wide = constraints.maxWidth >= 600;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
                           children: [
-                            for (var i = 0; i < cards.length; i++) ...[
-                              if (i > 0) const SizedBox(height: 12),
-                              cards[i],
-                            ],
+                            for (final card in cards)
+                              SizedBox(
+                                width: wide
+                                    ? (constraints.maxWidth - 12) / 2
+                                    : constraints.maxWidth,
+                                child: card,
+                              ),
                           ],
                         );
                       },
