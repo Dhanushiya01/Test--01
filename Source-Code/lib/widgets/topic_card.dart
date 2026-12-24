@@ -7,10 +7,12 @@ class TopicCard extends StatelessWidget {
     super.key,
     required this.topic,
     this.onTap,
+    this.isBookmarked = false,
   });
 
   final Topic topic;
   final VoidCallback? onTap;
+  final bool isBookmarked;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +42,10 @@ class TopicCard extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
+                  if (isBookmarked) ...[
+                    Icon(Icons.bookmark, size: 16, color: colorScheme.primary),
+                    const SizedBox(width: 6),
+                  ],
                   Text(
                     '${topic.readingMinutes} min read',
                     style: textTheme.labelSmall?.copyWith(
