@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e919fc7] - 2026-12-24 12:51:19 IST
+
+- **Progression**: `ae9aca1` --> `e919fc7`
+- **Old Commit Hash**: `a01986e`
+- **New Commit Hash**: `e919fc7`
+- **Timestamp (IST)**: `2026-12-24 12:51:19 IST`
+- **Commit Message**: `feat(ui): add topic detail screen with examples and bookmarks`
+
+### Progression Summary
+Added TopicDetailScreen with plain-language explanation, key points, real-life example, related-terms chips, disclaimer and bookmark toggle.
+Added reusable KeyPointsCard and ExampleCallout widgets matching the Material 3 theme.
+Wired TopicsScreen card taps to detail navigation, in-memory bookmarks, a Saved filter and bookmark badges on TopicCard.
+Added widget tests for detail content, bookmarking and Topics-to-detail navigation; M1 theme and shell and M2 content remain intact.
+
+### Keylogger Report
+Not included: no keylogger was run and no captured keystrokes were used for this session.
+
+### Verification
+`flutter analyze` and `flutter test` blocked by Windows Device Guard policy on unsigned dart.exe; screenshot not captured.
+Push to origin withheld while the GitHub 403 permission issue persists.
+
+---
+
 ## [ae9aca1] - 2026-12-24 12:45:20 IST
 
 - **Progression**: `6d017e2` --> `ae9aca1`
