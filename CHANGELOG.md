@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6b5bcdb] - 2026-12-24 21:25:30 IST
+
+- **Progression**: `0f8e7a7` --> `6b5bcdb`
+- **Old Commit Hash**: `0f8e7a7`
+- **New Commit Hash**: `6b5bcdb`
+- **Timestamp (IST)**: `2026-12-24 21:25:30 IST`
+- **Commit Message**: `feat: complete quizzes, persistent progress, expanded categories and reference`
+
+### Progression Summary
+Added a 3-set, 18-question interactive quiz bank with instant feedback, explanations, answer review, retake and best-score tracking wired into AppShell with official source citations.
+Added `LearningProgressStore` / `SharedPreferencesProgressStore` for persistent bookmarks, completed topics, quiz results, search history (max 8) and theme mode, with JSON encode/decode helpers and in-memory fallback for tests.
+Expanded categories to 10 (first 8 matching the requested focus areas plus preserved Women Safety and Anti-Ragging) and topics to 34 across consumer rights, workplace rights, cyber safety, education laws, women and child rights and legal aid; expanded verified official sources to 21 and added `LegalDetailExtras.glossaryEntries`.
+Enhanced Home with a daily legal awareness tip, search bar and Continue learning section; Search with recent-search history, related-topic chips and expanded suggestions; Topic Detail with remedies, related topics, official references and a completion button; Profile with recent searches and dynamic focus-area count; replaced the Reference placeholder with verified official sources and searchable-by-tab legal glossary.
+Updated existing tests and added unit/widget tests for quizzes, progress JSON persistence and storage, search history, topic detail sources/remedies and the Reference screen.
+
+### Keylogger Report
+Not included: no keylogger was run and no captured keystrokes were used for this session.
+
+### Verification
+`flutter analyze` and `flutter test` blocked: `The system cannot find the path specified.` / `Flutter SDK installation appears corrupted: expected to find the directory C:\Users\User\flutter\packages\flutter_tools but it does not exist! Please go to https://flutter.dev/setup for instructions on how to re-install Flutter.` (`ANALYZE_EXIT=1`, `TEST_EXIT=1`); `dart.exe --version`: `Dart SDK version: 3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on "windows_x64"`, `DART_EXIT=0`. Static balance checks passed for all 28 modified/new Dart files (`Balance check done`, `BALANCE_EXIT=0`); screenshot not captured.
+
+---
+
 ## [0b39d89] - 2026-12-24 20:51:28 IST
 
 - **Progression**: `8b2bd6b` --> `0b39d89`
