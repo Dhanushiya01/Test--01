@@ -1,19 +1,82 @@
 import 'package:flutter/material.dart';
 
+import '../data/legal_categories.dart';
+import '../data/legal_content.dart';
+import '../models/learning_progress.dart';
+import '../models/topic.dart';
+import '../widgets/dashboard_quick_card.dart';
+import '../widgets/progress_summary_card.dart';
+import '../widgets/section_header.dart';
+import '../widgets/topic_card.dart';
+
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onThemeModeChanged});
+  const HomeScreen({
+    super.key,
+    this.onThemeModeChanged,
+    this.onNavigateToTab,
+    this.onOpenTopic,
+    this.onOpenCategories,
+    this.onOpenSearch,
+    this.progress = const LearningProgress(),
+  });
+
+  static const _featuredIds = <String>[
+    'right-to-education',
+    'safe-environment',
+    'equality-non-discrimination',
+    'privacy-and-data',
+  ];
 
   final ValueChanged<ThemeMode>? onThemeModeChanged;
+  final ValueChanged<int>? onNavigateToTab;
+  final ValueChanged<Topic>? onOpenTopic;
+  final VoidCallback? onOpenCategories;
+  final VoidCallback? onOpenSearch;
+  final LearningProgress progress;
+
+  List<Topic> get _featuredTopics => _featuredIds
+      .map(LegalContent.byId)
+      .whereType<Topic>()
+      .toList(growable: false);
+
+  List<Topic> get _recentTopics => progress.recentlyViewedIds
+      .map(LegalContent.byId)
+      .whereType<Topic>()
+      .toList(growable: false);
+
+  int get _exploredCount =>
+      {...progress.recentlyViewedIds, ...progress.completedTopicIds}
+          .where((id) => LegalContent.byId(id) != null)
+          .length;
+
+  void _openTopic(Topic topic) {
+    if (onOpenTopic != null) {
+      onOpenTopic!(topic);
+    } else {
+      onNavigateToTab?.call(1);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final recentTopics = _recentTopics;
+    final featuredTopics = _featuredTopics;
 
     return CustomScrollView(
       slivers: [
         SliverAppBar(
           title: const Text('Learna'),
+          pinned: true,
+          scrolledUnderElevation: 1,
           actions: [
+            if (widget.onOpenSearch != null)
+              IconButton(
+                tooltip: 'Search',
+                icon: const Icon(Icons.search),
+                onPressed: widget.onOpenSearch,
+              ),
             IconButton(
               tooltip: 'Toggle theme',
               icon: const Icon(Icons.brightness_6_outlined),
@@ -27,22 +90,234 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Center(
-              child: Column(
-                children: [
-                  const SizedBox(height: 48),
-                  Icon(Icons.school_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: 16),
-                  Text('Know your rights.', style: textTheme.headlineMedium),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Student legal awareness, explained simply.',
-                    style: textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(22),
+                      decoration: BoxDecoration(
+                        color: colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.school_outlined,
+                              size: 32, color: colorScheme.onPrimaryContainer),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Welcome to Learna',
+                            style: textTheme.headlineMedium?.copyWith(
+                              color: colorScheme.onPrimaryContainer,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Know your rights, understand your responsibilities, '
+                            'and learn how legal ideas affect everyday student life '
+                            'through short lessons, real-life examples and quizzes.',
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          FilledButton.icon(
+                            onPressed: () => onNavigateToTab?.call(1),
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: const Text('Explore topics'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    ProgressSummaryCard(
+                      exploredCount: _exploredCount,
+                      totalTopics: LegalContent.topics.length,
+                      bookmarkCount: progress.bookmarkedIds.length,
+                      quizCount: progress.quizResults.length,
+                      bestQuizPercentage: progress.bestQuizPercentage,
+                    ),
+                    const SizedBox(height: 28),
+                    const SectionHeader(
+                      title: 'Quick navigation',
+                      subtitle: 'Jump straight to what you need',
+                    ),
+                    const SizedBox(height: 12),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final cards = <Widget>[
+                          DashboardQuickCard(
+                            icon: Icons.menu_book_outlined,
+                            title: 'Topics',
+                            subtitle: 'Structured lessons in plain language',
+                            onTap: () => onNavigateToTab?.call(1),
+                          ),
+                          DashboardQuickCard(
+                            icon: Icons.quiz_outlined,
+                            title: 'Quiz',
+                            subtitle: 'Check what you have learned',
+                            onTap: () => onNavigateToTab?.call(2),
+                          ),
+                          DashboardQuickCard(
+                            icon: Icons.gavel_outlined,
+                            title: 'Reference',
+                            subtitle: 'Concise terms and quick lookups',
+                            onTap: () => onNavigateToTab?.call(3),
+                          ),
+                        ];
+                        if (constraints.maxWidth >= 600) {
+                          return Row(
+                            children: [
+                              for (var i = 0; i < cards.length; i++) ...[
+                                if (i > 0) const SizedBox(width: 12),
+                                Expanded(child: cards[i]),
+                              ],
+                            ],
+                          );
+                        }
+                        return Column(
+                          children: [
+                            for (var i = 0; i < cards.length; i++) ...[
+                              if (i > 0) const SizedBox(height: 12),
+                              cards[i],
+                            ],
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 28),
+                    SectionHeader(
+                      title: 'Legal categories',
+                      subtitle: 'Browse ${LegalCategories.all.length} focused areas',
+                      trailing: TextButton(
+                        onPressed: onOpenCategories,
+                        child: const Text('View all'),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 44,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: LegalCategories.all.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 8),
+                        itemBuilder: (context, index) {
+                          final category = LegalCategories.all[index];
+                          return ActionChip(
+                            avatar: Icon(category.icon, size: 18),
+                            label: Text(category.title),
+                            onPressed: onOpenCategories,
+                          );
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    const SectionHeader(
+                      title: 'Featured legal topics',
+                      subtitle: 'Start with these essentials',
+                    ),
+                    const SizedBox(height: 12),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final wide = constraints.maxWidth >= 600;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            for (final topic in featuredTopics)
+                              SizedBox(
+                                width: wide
+                                    ? (constraints.maxWidth - 12) / 2
+                                    : constraints.maxWidth,
+                                child: TopicCard(
+                                  topic: topic,
+                                  isBookmarked:
+                                      progress.bookmarkedIds.contains(topic.id),
+                                  onTap: () => _openTopic(topic),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 28),
+                    const SectionHeader(title: 'Recently viewed'),
+                    const SizedBox(height: 12),
+                    if (recentTopics.isEmpty)
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(18),
+                          child: Row(
+                            children: [
+                              Icon(Icons.history_outlined,
+                                  size: 22, color: colorScheme.onSurfaceVariant),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  'Topics you open will appear here so you can '
+                                  'pick up where you left off.',
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    else
+                      Card(
+                        clipBehavior: Clip.antiAlias,
+                        child: Column(
+                          children: [
+                            for (final topic in recentTopics) ...[
+                              ListTile(
+                                leading: Icon(topic.category.icon,
+                                    color: colorScheme.primary),
+                                title: Text(topic.title),
+                                subtitle: Text(topic.category.label),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: () => _openTopic(topic),
+                              ),
+                              if (topic != recentTopics.last)
+                                const Divider(height: 1),
+                            ],
+                          ],
+                        ),
+                      ),
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: colorScheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline,
+                              size: 18, color: colorScheme.onSurfaceVariant),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              LegalContent.disclaimer,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

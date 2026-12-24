@@ -7,18 +7,33 @@ import '../widgets/topic_card.dart';
 import 'topic_detail_screen.dart';
 
 class TopicsScreen extends StatefulWidget {
-  const TopicsScreen({super.key, this.onTopicTap});
+  const TopicsScreen({
+    super.key,
+    this.onTopicTap,
+    this.onTopicViewed,
+    this.bookmarkedIds,
+    this.onBookmarkToggled,
+    this.onOpenCategories,
+    this.onOpenSearch,
+  });
 
   final ValueChanged<Topic>? onTopicTap;
+  final ValueChanged<Topic>? onTopicViewed;
+  final Set<String>? bookmarkedIds;
+  final ValueChanged<String>? onBookmarkToggled;
+  final VoidCallback? onOpenCategories;
+  final VoidCallback? onOpenSearch;
 
   @override
   State<TopicsScreen> createState() => _TopicsScreenState();
 }
 
 class _TopicsScreenState extends State<TopicsScreen> {
-  final Set<String> _bookmarkedIds = <String>{};
+  final Set<String> _localBookmarkedIds = <String>{};
   TopicCategory? _selectedCategory;
   bool _showSavedOnly = false;
+
+  Set<String> get _bookmarkedIds => widget.bookmarkedIds ?? _localBookmarkedIds;
 
   static const String _allFilter = 'all';
   static const String _savedFilter = 'saved';
@@ -63,13 +78,17 @@ class _TopicsScreenState extends State<TopicsScreen> {
 
   void _toggleBookmark(Topic topic) {
     final saved = _bookmarkedIds.contains(topic.id);
-    setState(() {
-      if (saved) {
-        _bookmarkedIds.remove(topic.id);
-      } else {
-        _bookmarkedIds.add(topic.id);
-      }
-    });
+    if (widget.bookmarkedIds != null) {
+      widget.onBookmarkToggled?.call(topic.id);
+    } else {
+      setState(() {
+        if (saved) {
+          _localBookmarkedIds.remove(topic.id);
+        } else {
+          _localBookmarkedIds.add(topic.id);
+        }
+      });
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -80,6 +99,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
   }
 
   Future<void> _handleTap(Topic topic) async {
+    widget.onTopicViewed?.call(topic);
     if (widget.onTopicTap != null) {
       widget.onTopicTap!(topic);
       return;
@@ -116,6 +136,20 @@ class _TopicsScreenState extends State<TopicsScreen> {
           title: const Text('Topics'),
           pinned: true,
           scrolledUnderElevation: 1,
+          actions: [
+            if (widget.onOpenSearch != null)
+              IconButton(
+                tooltip: 'Search',
+                icon: const Icon(Icons.search),
+                onPressed: widget.onOpenSearch,
+              ),
+            if (widget.onOpenCategories != null)
+              IconButton(
+                tooltip: 'Legal categories',
+                icon: const Icon(Icons.category_outlined),
+                onPressed: widget.onOpenCategories,
+              ),
+          ],
         ),
         SliverToBoxAdapter(
           child: Center(
