@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0b39d89] - 2026-12-24 20:51:28 IST
+
+- **Progression**: `8b2bd6b` --> `0b39d89`
+- **Old Commit Hash**: `8b2bd6b`
+- **New Commit Hash**: `0b39d89`
+- **Timestamp (IST)**: `2026-12-24 20:51:28 IST`
+- **Commit Message**: `feat(content): add Fundamental Rights and Student Responsibilities modules`
+
+### Progression Summary
+Added an 8-article Fundamental Rights module covering Articles 14, 15, 16, 19, 21, 21A, 25 and 32 with simple definitions, everyday examples, who is protected and bound, explicit constitutional limits, and verified official references including Maneka Gandhi (1978), Association for Democratic Reforms (2024) and Satender Kumar Antil (2022).
+Added a 7-chapter Student Responsibilities module covering discipline, respect, academic integrity, attendance, campus safety, respect for others and responsible technology use, with practical student-life examples, steps, scope and limits, and verified official sources including UGC Academic Integrity Regulations 2018, UGC Student Grievance Regulations 2023 and the Information Technology Act 2000.
+Wired both modules into Home and Profile entry points and AppShell navigation, expanded the official source registry to 18 verified sources, and added unit and widget tests for both modules.
+
+### Keylogger Report
+Not included: no keylogger was run and no captured keystrokes were used for this session.
+
+### Verification
+`flutter analyze` and `flutter test` blocked: `The system cannot find the path specified.` / `Flutter SDK installation appears corrupted: expected to find the directory C:\Users\User\flutter\packages\flutter_tools but it does not exist!` (`ANALYZE_EXIT=1`, `TEST_EXIT=1`); `dart.exe --version`: `Dart SDK version: 3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on "windows_x64"`, `DART_EXIT=0`. Static balance checks passed for all 9 modified/new Dart files (`Balance check done`, `BALANCE_EXIT=0`); screenshot not captured.
+
+---
+
 ## [541ffb9] - 2026-12-24 13:14:42 IST
 
 - **Progression**: `e919fc7` --> `541ffb9`
