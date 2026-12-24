@@ -18,10 +18,10 @@ class OfficialLegalSources {
   static const List<OfficialLegalSource> all = [
     OfficialLegalSource(
       id: 'constitution',
-      title: 'The Constitution of India (Arts. 14, 15, 21, 21A, 32)',
+      title: 'The Constitution of India (Part III: Arts. 12–32; Arts. 226, 300A, 358–359)',
       authority: 'Ministry of Law and Justice, Legislative Department / India Code',
       url: 'https://www.indiacode.nic.in/bitstream/123456789/19150/1/constitution_of_india.pdf',
-      usedFor: 'Equality, non-discrimination, life and dignity, elementary education, constitutional remedies',
+      usedFor: 'Definition of State, equality, freedoms, life and education, religion, writs, property and Emergency provisions',
     ),
     OfficialLegalSource(
       id: 'rte',
@@ -99,6 +99,48 @@ class OfficialLegalSources {
       authority: 'Ministry of Women and Child Development / India Code',
       url: 'https://www.indiacode.nic.in/bitstream/123456789/8861/1/200604childrightact2005.pdf',
       usedFor: 'NCPCR and SCPCR functions, inquiry into child rights violations (s. 13)',
+    ),
+    OfficialLegalSource(
+      id: 'maneka-gandhi',
+      title: 'Maneka Gandhi v. Union of India, [1978] 2 S.C.R. 621 (1978 INSC 16)',
+      authority: 'Supreme Court of India, Digital Supreme Court Reports',
+      url: 'https://digiscr.sci.gov.in/view_judgment?id=NjE1MQ%3D%3D',
+      usedFor: 'Article 21 procedure established by law must be fair, just and reasonable; link with Articles 14 and 19',
+    ),
+    OfficialLegalSource(
+      id: 'adr-2024',
+      title: 'Association for Democratic Reforms & Anr. v. Union of India & Ors., [2024] 2 S.C.R. 420 (2024 INSC 113)',
+      authority: 'Supreme Court of India, Digital Supreme Court Reports',
+      url: 'https://digiscr.sci.gov.in/html_view?dir=YWRtaW4vanVkZ2VtZW50X2ZpbGUvZWJvb2tzLzIwMjQvdm9sdW1lIDIvUGFydCBJSS8yMDI0MjQyMDYxNjE3MDkyODExODIuaHRtbA%3D%3D&judgment_id=MzcxODI%3D',
+      usedFor: 'Article 14 reasonable classification, manifest arbitrariness and substantive equality',
+    ),
+    OfficialLegalSource(
+      id: 'satender-kumar-antil',
+      title: 'Satender Kumar Antil v. Central Bureau of Investigation & Anr., [2022] 10 S.C.R. 351',
+      authority: 'Supreme Court of India, Digital Supreme Court Reports',
+      url: 'https://digiscr.sci.gov.in/admin/judgement_file/judgement_pdf/2022/volume%2010/Part%20I/2022_10_351-447_1702542866.pdf',
+      usedFor: 'Article 21 fair, just and reasonable procedure, speedy trial, and non-suspension under Article 359(1)',
+    ),
+    OfficialLegalSource(
+      id: 'ugc-integrity-2018',
+      title: 'UGC (Promotion of Academic Integrity and Prevention of Plagiarism in Higher Educational Institutions) Regulations, 2018',
+      authority: 'University Grants Commission, Compendium of UGC Regulations 1957–2023',
+      url: 'https://www.ugc.gov.in/e-book/UGC_Regulation/files/basic-html/page512.html',
+      usedFor: 'Academic integrity and plagiarism definitions for masters and research-level scripts; inquiry panels',
+    ),
+    OfficialLegalSource(
+      id: 'ugc-grievance-2023',
+      title: 'UGC (Redressal of Grievances of Students) Regulations, 2023',
+      authority: 'University Grants Commission, Gazette of India',
+      url: 'https://www.ugc.gov.in/pdfnews/4675881_Regulation.pdf',
+      usedFor: 'Grievance definitions (unfair evaluation, discrimination, victimisation), online portal and redressal timelines',
+    ),
+    OfficialLegalSource(
+      id: 'it-act',
+      title: 'The Information Technology Act, 2000 (Act 21 of 2000)',
+      authority: 'Ministry of Law and Justice / India Code',
+      url: 'https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf',
+      usedFor: 'Identity theft (s. 66C), cheating by personation using computer resource (s. 66D); s. 66A omitted',
     ),
   ];
 

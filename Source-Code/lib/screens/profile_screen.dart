@@ -16,6 +16,8 @@ class ProfileScreen extends StatelessWidget {
     this.onOpenSearch,
     this.onOpenBookmarks,
     this.onOpenStudentRights,
+    this.onOpenFundamentalRights,
+    this.onOpenStudentResponsibilities,
   });
 
   final LearningProgress progress;
@@ -26,6 +28,8 @@ class ProfileScreen extends StatelessWidget {
   final VoidCallback? onOpenSearch;
   final VoidCallback? onOpenBookmarks;
   final VoidCallback? onOpenStudentRights;
+  final VoidCallback? onOpenFundamentalRights;
+  final VoidCallback? onOpenStudentResponsibilities;
 
   int get _exploredCount =>
       {...progress.recentlyViewedIds, ...progress.completedTopicIds}
@@ -131,6 +135,26 @@ class ProfileScreen extends StatelessWidget {
                       clipBehavior: Clip.antiAlias,
                       child: Column(
                         children: [
+                          ListTile(
+                            leading: const Icon(
+                                Icons.volunteer_activism_outlined),
+                            title: const Text('Student Responsibilities module'),
+                            subtitle: const Text(
+                                '7 chapters with student-life examples'),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: onOpenStudentResponsibilities,
+                          ),
+                          const Divider(height: 1),
+                          ListTile(
+                            leading:
+                                const Icon(Icons.account_balance_outlined),
+                            title: const Text('Fundamental Rights module'),
+                            subtitle: const Text(
+                                '8 articles with definitions and limits'),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: onOpenFundamentalRights,
+                          ),
+                          const Divider(height: 1),
                           ListTile(
                             leading: const Icon(Icons.verified_user_outlined),
                             title: const Text('Student Rights module'),

@@ -5,12 +5,14 @@ import '../models/legal_category.dart';
 import '../models/topic.dart';
 import '../screens/bookmarks_screen.dart';
 import '../screens/category_topics_screen.dart';
+import '../screens/fundamental_rights_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/legal_categories_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/reference_screen.dart';
 import '../screens/search_screen.dart';
+import '../screens/student_responsibilities_screen.dart';
 import '../screens/student_rights_screen.dart';
 import '../screens/topic_detail_screen.dart';
 import '../screens/topics_screen.dart';
@@ -124,6 +126,19 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
+  void _openFundamentalRights() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const FundamentalRightsScreen()),
+    );
+  }
+
+  void _openStudentResponsibilities() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+          builder: (_) => const StudentResponsibilitiesScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
@@ -135,6 +150,8 @@ class _AppShellState extends State<AppShell> {
         onOpenSearch: _openSearch,
         onOpenReference: _openReference,
         onOpenStudentRights: _openStudentRights,
+        onOpenFundamentalRights: _openFundamentalRights,
+        onOpenStudentResponsibilities: _openStudentResponsibilities,
         progress: _progress,
       ),
       TopicsScreen(
@@ -160,6 +177,8 @@ class _AppShellState extends State<AppShell> {
         onOpenSearch: _openSearch,
         onOpenBookmarks: () => _goToTab(3),
         onOpenStudentRights: _openStudentRights,
+        onOpenFundamentalRights: _openFundamentalRights,
+        onOpenStudentResponsibilities: _openStudentResponsibilities,
       ),
     ];
 

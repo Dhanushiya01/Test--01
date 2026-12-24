@@ -19,6 +19,8 @@ class HomeScreen extends StatelessWidget {
     this.onOpenSearch,
     this.onOpenReference,
     this.onOpenStudentRights,
+    this.onOpenFundamentalRights,
+    this.onOpenStudentResponsibilities,
     this.progress = const LearningProgress(),
   });
 
@@ -36,6 +38,8 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback? onOpenSearch;
   final VoidCallback? onOpenReference;
   final VoidCallback? onOpenStudentRights;
+  final VoidCallback? onOpenFundamentalRights;
+  final VoidCallback? onOpenStudentResponsibilities;
   final LearningProgress progress;
 
   List<Topic> get _featuredTopics => _featuredIds
@@ -170,6 +174,78 @@ class HomeScreen extends StatelessWidget {
                             FilledButton.tonal(
                               onPressed: onOpenStudentRights,
                               child: const Text('Open Student Rights'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.account_balance_outlined,
+                                    color: colorScheme.primary),
+                                const SizedBox(width: 8),
+                                Text('Fundamental Rights module',
+                                    style: textTheme.titleMedium),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Articles 14, 15, 16, 19, 21, 21A, 25 and 32 '
+                              'explained with simple definitions, examples, '
+                              'applicability rules and verified official '
+                              'constitutional and Supreme Court references.',
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.tonal(
+                              onPressed: onOpenFundamentalRights,
+                              child: const Text('Open Fundamental Rights'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.volunteer_activism_outlined,
+                                    color: colorScheme.primary),
+                                const SizedBox(width: 8),
+                                Text('Student Responsibilities module',
+                                    style: textTheme.titleMedium),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Seven practical chapters on discipline, '
+                              'respect, academic integrity, attendance, '
+                              'campus safety, respect for others and '
+                              'responsible technology use, with student-life '
+                              'examples and official references.',
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.tonal(
+                              onPressed: onOpenStudentResponsibilities,
+                              child:
+                                  const Text('Open Student Responsibilities'),
                             ),
                           ],
                         ),
