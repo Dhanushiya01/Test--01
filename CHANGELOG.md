@@ -4,6 +4,29 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [541ffb9] - 2026-12-24 13:14:42 IST
+
+- **Progression**: `e919fc7` --> `541ffb9`
+- **Old Commit Hash**: `f6d5391`
+- **New Commit Hash**: `541ffb9`
+- **Timestamp (IST)**: `2026-12-24 13:14:42 IST`
+- **Commit Message**: `feat(search): add live legal search with suggestions and definitions`
+
+### Progression Summary
+Built the Home Dashboard with welcome hero, learning progress card, quick navigation, featured and recently viewed topics backed by in-memory LearningProgress state in AppShell.
+Added eight Legal Categories (Student Rights, Fundamental Rights, Education Rights, Child Protection, Women Safety, Cyber Safety, Anti-Ragging, Student Responsibilities) with descriptions, icons, 15 new topics and category/category-topics screens.
+Added live search over 27 topics, 21 glossary definitions and 8 categories with ranked results, suggestions, empty-state messaging, clear action and search shortcuts in top bars.
+Added unit and widget tests for the dashboard, categories and search; M1 theme/shell and M2/M3 behaviour preserved.
+
+### Keylogger Report
+Not included: no keylogger was run and no captured keystrokes were used for this session.
+
+### Verification
+`flutter analyze` and `flutter test` blocked by Windows Device Guard policy on unsigned dart.exe; screenshot not captured.
+Push to origin withheld while the GitHub 403 permission issue persists.
+
+---
+
 ## [e919fc7] - 2026-12-24 12:51:19 IST
 
 - **Progression**: `ae9aca1` --> `e919fc7`
