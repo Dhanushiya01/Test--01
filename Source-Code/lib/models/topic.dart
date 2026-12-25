@@ -52,7 +52,7 @@ extension TopicCategoryX on TopicCategory {
         TopicCategory.fundamentalRights => Icons.privacy_tip_outlined,
         TopicCategory.consumerRights => Icons.shopping_bag_outlined,
         TopicCategory.womenAndChildRights => Icons.family_restroom_outlined,
-        TopicCategory.cyberSafety => Icons.wifi_protected_station_outlined,
+        TopicCategory.cyberSafety => Icons.wifi_outlined,
         TopicCategory.educationLaws => Icons.school_outlined,
         TopicCategory.workplaceRights => Icons.business_center_outlined,
         TopicCategory.responsibilities => Icons.volunteer_activism_outlined,

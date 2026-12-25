@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/legal_detail_extras.dart';
 import '../data/legal_glossary.dart';
 import '../data/official_legal_sources.dart';
+import '../models/glossary_entry.dart';
 import '../widgets/official_sources_card.dart';
 import '../widgets/section_header.dart';
 

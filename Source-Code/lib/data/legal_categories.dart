@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../models/legal_category.dart';
 import '../models/topic.dart';
 import 'legal_content.dart';
@@ -63,7 +65,7 @@ class LegalCategories {
       title: 'Cyber Safety and Digital Rights',
       description:
           'Protecting your data, recognising scams and practising respectful digital citizenship.',
-      icon: Icons.wifi_protected_station_outlined,
+      icon: Icons.wifi_outlined,
       topicIds: [
         'privacy-and-data',
         'safe-online-conduct',

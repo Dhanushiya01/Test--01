@@ -52,7 +52,8 @@ class StudentResponsibility {
   final List<String> sourceIds;
 
   List<OfficialLegalSource> get sources => sourceIds
-      .map(OfficialLegalSources.byId)
+      .map((id) => OfficialLegalSources.byId[id])
+      .whereType<OfficialLegalSource>()
       .whereType<OfficialLegalSource>()
       .toList(growable: false);
 }

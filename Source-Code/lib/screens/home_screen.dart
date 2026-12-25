@@ -355,7 +355,7 @@ class HomeScreen extends StatelessWidget {
                             icon: Icons.gavel_outlined,
                             title: 'Reference',
                             subtitle: 'Concise terms and quick lookups',
-                            onTap: onOpenReference,
+                            onTap: onOpenReference ?? () {},
                           ),
                         ];
                         final wide = constraints.maxWidth >= 600;

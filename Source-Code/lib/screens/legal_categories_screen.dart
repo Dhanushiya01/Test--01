@@ -35,11 +35,11 @@ class LegalCategoriesScreen extends StatelessWidget {
           pinned: true,
           scrolledUnderElevation: 1,
           actions: [
-            if (widget.onOpenSearch != null)
+            if (onOpenSearch != null)
               IconButton(
                 tooltip: 'Search',
                 icon: const Icon(Icons.search),
-                onPressed: widget.onOpenSearch,
+                onPressed: onOpenSearch,
               ),
           ],
         ),

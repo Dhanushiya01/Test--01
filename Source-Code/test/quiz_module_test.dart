@@ -17,8 +17,9 @@ void main() {
       expect(quiz.questions.length, greaterThanOrEqualTo(5), reason: quiz.id);
       for (final question in quiz.questions) {
         expect(question.options.length, 4, reason: question.id);
-        expect(question.correctIndex, inRange(0, 3), reason: question.id);
-        expect(question.explanation.trim().isNotEmpty, reason: question.id);
+        expect(question.correctIndex, greaterThanOrEqualTo(0), reason: question.id);
+        expect(question.correctIndex, lessThan(4), reason: question.id);
+        expect(question.explanation.trim().isNotEmpty, isTrue, reason: question.id);
         expect(question.sourceIds, isNotEmpty, reason: question.id);
         for (final sourceId in question.sourceIds) {
           expect(OfficialLegalSources.byId.containsKey(sourceId), isTrue,

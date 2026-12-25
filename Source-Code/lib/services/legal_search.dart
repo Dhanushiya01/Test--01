@@ -2,6 +2,7 @@ import '../data/legal_categories.dart';
 import '../data/legal_content.dart';
 import '../data/legal_glossary.dart';
 import '../models/search_result.dart';
+import '../models/topic.dart';
 
 class LegalSearch {
   static const List<String> suggestedKeywords = [

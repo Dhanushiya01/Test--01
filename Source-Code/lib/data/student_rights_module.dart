@@ -771,7 +771,7 @@ class StudentRightsModule {
     ),
   ];
 
-  static const Map<String, StudentRight> byId = {
+  static final Map<String, StudentRight> byId = {
     for (final right in all) right.id: right,
   };
 }

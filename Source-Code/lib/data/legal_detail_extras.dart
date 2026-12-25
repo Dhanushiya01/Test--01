@@ -826,7 +826,7 @@ class LegalDetailExtras {
   }
 
   static TopicDetailExtra _extra({
-    required List<String> definitionTerms,
+    List<String> definitionTerms = const <String>[],
     List<GlossaryEntry> extraDefinitions = const <GlossaryEntry>[],
     required List<String> provisions,
     required List<String> studentRights,

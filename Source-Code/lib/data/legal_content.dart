@@ -874,7 +874,8 @@ class LegalContent {
       _topicSourceIds[topicId] ?? const <String>['constitution'];
 
   static List<OfficialLegalSource> sourcesFor(Topic topic) => sourceIdsFor(topic.id)
-      .map(OfficialLegalSources.byId)
+      .map((id) => OfficialLegalSources.byId[id])
+      .whereType<OfficialLegalSource>()
       .whereType<OfficialLegalSource>()
       .toList(growable: false);
 

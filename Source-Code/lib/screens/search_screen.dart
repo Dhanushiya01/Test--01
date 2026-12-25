@@ -61,7 +61,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _recordSearch(String query) {
-    if (query.trim().isNotEmpty) onRecordSearch?.call(query.trim());
+    if (query.trim().isNotEmpty) widget.onRecordSearch?.call(query.trim());
   }
 
   void _openResult(BuildContext context, SearchResult result) {

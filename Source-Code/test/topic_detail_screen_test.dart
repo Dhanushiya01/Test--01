@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:learna/data/legal_content.dart';
-import 'package:learna/models/topic.dart';
 import 'package:learna/screens/topic_detail_screen.dart';
 import 'package:learna/screens/topics_screen.dart';
 

@@ -165,7 +165,7 @@ class OfficialLegalSources {
     ),
   ];
 
-  static const Map<String, OfficialLegalSource> byId = {
+  static final Map<String, OfficialLegalSource> byId = {
     for (final source in all) source.id: source,
   };
 }

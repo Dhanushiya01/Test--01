@@ -321,12 +321,7 @@ class _QuizScreenState extends State<QuizScreen> {
                                   style: textTheme.bodyMedium),
                               const SizedBox(height: 10),
                               Text(
-                                'Source: ' +
-                                    question.sourceIds
-                                        .map((id) =>
-                                            OfficialLegalSources.byId[id]?.title ??
-                                            id)
-                                        .join(' • '),
+                                'Source: ${question.sourceIds.map((id) => OfficialLegalSources.byId[id]?.title ?? id).join(' • ')}',
                                 style: textTheme.bodySmall?.copyWith(
                                   color: colorScheme.onSurfaceVariant,
                                 ),
