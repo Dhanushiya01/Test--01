@@ -19,6 +19,7 @@ class LearningProgress {
     this.completedTopicIds = const <String>{},
     this.quizResults = const <QuizResult>[],
     this.searchHistory = const <String>[],
+    this.completedPromptIds = const <String>{},
   });
 
   static const int maxRecentTopics = 5;
@@ -29,6 +30,7 @@ class LearningProgress {
   final Set<String> completedTopicIds;
   final List<QuizResult> quizResults;
   final List<String> searchHistory;
+  final Set<String> completedPromptIds;
 
   LearningProgress copyWith({
     List<String>? recentlyViewedIds,
@@ -36,6 +38,7 @@ class LearningProgress {
     Set<String>? completedTopicIds,
     List<QuizResult>? quizResults,
     List<String>? searchHistory,
+    Set<String>? completedPromptIds,
   }) {
     return LearningProgress(
       recentlyViewedIds: recentlyViewedIds ?? this.recentlyViewedIds,
@@ -43,6 +46,7 @@ class LearningProgress {
       completedTopicIds: completedTopicIds ?? this.completedTopicIds,
       quizResults: quizResults ?? this.quizResults,
       searchHistory: searchHistory ?? this.searchHistory,
+      completedPromptIds: completedPromptIds ?? this.completedPromptIds,
     );
   }
 
@@ -80,14 +84,18 @@ class LearningProgress {
     if (clean.isEmpty) return this;
     final updated = <String>[
       clean,
-      ...searchHistory.where(
-          (item) => item.toLowerCase() != clean.toLowerCase()),
+      ...searchHistory
+          .where((item) => item.toLowerCase() != clean.toLowerCase()),
     ].take(maxSearchHistory).toList(growable: false);
     return copyWith(searchHistory: updated);
   }
 
   LearningProgress clearSearchHistory() =>
       copyWith(searchHistory: const <String>[]);
+
+  LearningProgress completePrompt(String promptId) => copyWith(
+        completedPromptIds: {...completedPromptIds, promptId},
+      );
 
   double? bestQuizPercentageFor(String quizId) {
     final results = quizResults.where((result) => result.quizId == quizId);

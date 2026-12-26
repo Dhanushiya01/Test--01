@@ -17,7 +17,7 @@ class _LearnaAppState extends State<LearnaApp> {
   ThemeMode _themeMode = ThemeMode.system;
 
   LearningProgressStore get _store =>
-      widget.store ?? const InMemoryProgressStore();
+      widget.store ?? const SharedPreferencesProgressStore();
 
   @override
   void initState() {

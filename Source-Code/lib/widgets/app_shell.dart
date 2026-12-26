@@ -9,6 +9,7 @@ import '../screens/category_topics_screen.dart';
 import '../screens/fundamental_rights_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/legal_categories_screen.dart';
+import '../screens/learning_prompts_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/reference_screen.dart';
@@ -59,18 +60,23 @@ class _AppShellState extends State<AppShell> {
 
   void _updateProgress(LearningProgress next) {
     setState(() => _progress = next);
-    _saveQueue = _saveQueue.then((_) => _store.saveProgress(next)).catchError((_) {});
+    _saveQueue =
+        _saveQueue.then((_) => _store.saveProgress(next)).catchError((_) {});
   }
 
   static const _destinations = <NavigationDestination>[
     NavigationDestination(
-        icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
+        icon: Icon(Icons.home_outlined),
+        selectedIcon: Icon(Icons.home),
+        label: 'Home'),
     NavigationDestination(
         icon: Icon(Icons.menu_book_outlined),
         selectedIcon: Icon(Icons.menu_book),
         label: 'Topics'),
     NavigationDestination(
-        icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: 'Quiz'),
+        icon: Icon(Icons.quiz_outlined),
+        selectedIcon: Icon(Icons.quiz),
+        label: 'Quiz'),
     NavigationDestination(
         icon: Icon(Icons.bookmark_border),
         selectedIcon: Icon(Icons.bookmark),
@@ -92,11 +98,13 @@ class _AppShellState extends State<AppShell> {
   void _markCompleted(String topicId) =>
       _updateProgress(_progress.markCompleted(topicId));
 
+  void _completePrompt(String promptId) =>
+      _updateProgress(_progress.completePrompt(promptId));
+
   void _recordSearch(String query) =>
       _updateProgress(_progress.recordSearch(query));
 
-  void _clearSearchHistory() =>
-      _updateProgress(_progress.clearSearchHistory());
+  void _clearSearchHistory() => _updateProgress(_progress.clearSearchHistory());
 
   void _onQuizCompleted(String quizId, int score, int total) =>
       _updateProgress(_progress.addQuizResult(score, total, quizId: quizId));
@@ -182,6 +190,18 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
+  void _openLearningPrompts() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningPromptsScreen(
+          completedPromptIds: _progress.completedPromptIds,
+          onOpenTopic: _openTopic,
+          onCompletePrompt: _completePrompt,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
@@ -195,6 +215,7 @@ class _AppShellState extends State<AppShell> {
         onOpenStudentRights: _openStudentRights,
         onOpenFundamentalRights: _openFundamentalRights,
         onOpenStudentResponsibilities: _openStudentResponsibilities,
+        onOpenLearningPrompts: _openLearningPrompts,
         progress: _progress,
       ),
       TopicsScreen(

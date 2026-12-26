@@ -8,7 +8,7 @@ void main() {
     for (final id in ['a', 'b', 'c', 'a', 'd', 'e', 'f']) {
       progress = progress.recordView(id);
     }
-    expect(progress.recentlyViewedIds, ['f', 'e', 'd', 'c', 'b']);
+    expect(progress.recentlyViewedIds, ['f', 'e', 'd', 'a', 'c']);
   });
 
   test('toggleBookmark adds then removes', () {
@@ -29,5 +29,11 @@ void main() {
     expect(progress.quizResults.length, 2);
     expect(progress.bestQuizPercentage, 0.8);
     expect(progress.completedTopicIds, {'right-to-education'});
+  });
+
+  test('tracks completed learning prompts', () {
+    var progress = const LearningProgress();
+    progress = progress.completePrompt('lp-01').completePrompt('lp-02');
+    expect(progress.completedPromptIds, {'lp-01', 'lp-02'});
   });
 }

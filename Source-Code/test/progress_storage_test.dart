@@ -16,6 +16,7 @@ void main() {
         .markCompleted('right-to-education')
         .recordSearch('ragging')
         .recordSearch('privacy')
+        .completePrompt('lp-01')
         .addQuizResult(5, 6, quizId: 'student-rights-quiz');
 
     final encoded = SharedPreferencesProgressStore.encodeProgress(progress);
@@ -24,10 +25,12 @@ void main() {
     expect(decoded.recentlyViewedIds, ['right-to-education']);
     expect(decoded.bookmarkedIds, {'right-to-education'});
     expect(decoded.completedTopicIds, {'right-to-education'});
+    expect(decoded.completedPromptIds, {'lp-01'});
     expect(decoded.searchHistory, ['privacy', 'ragging']);
     expect(decoded.quizResults.length, 1);
     expect(decoded.quizResults.first.quizId, 'student-rights-quiz');
-    expect(decoded.bestQuizPercentageFor('student-rights-quiz'), closeTo(5 / 6, 0.0001));
+    expect(decoded.bestQuizPercentageFor('student-rights-quiz'),
+        closeTo(5 / 6, 0.0001));
   });
 
   test('invalid JSON falls back to empty progress', () {
@@ -65,7 +68,8 @@ void main() {
     expect(recorded, contains('ragging'));
   });
 
-  testWidgets('AppShell accepts injected progress store without platform plugins',
+  testWidgets(
+      'AppShell accepts injected progress store without platform plugins',
       (tester) async {
     await tester.pumpWidget(LearnaApp(
       store: InMemoryProgressStore(

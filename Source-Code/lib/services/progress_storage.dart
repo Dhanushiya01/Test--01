@@ -15,7 +15,8 @@ abstract class LearningProgressStore {
 }
 
 class InMemoryProgressStore extends LearningProgressStore {
-  const InMemoryProgressStore({this.initialProgress = const LearningProgress()});
+  const InMemoryProgressStore(
+      {this.initialProgress = const LearningProgress()});
 
   final LearningProgress initialProgress;
 
@@ -57,6 +58,7 @@ class SharedPreferencesProgressStore extends LearningProgressStore {
         'bookmarkedIds': progress.bookmarkedIds.toList(),
         'completedTopicIds': progress.completedTopicIds.toList(),
         'searchHistory': progress.searchHistory,
+        'completedPromptIds': progress.completedPromptIds.toList(),
         'quizResults': [
           for (final result in progress.quizResults)
             {
@@ -76,6 +78,7 @@ class SharedPreferencesProgressStore extends LearningProgressStore {
       final bookmarked = _stringSet(decoded['bookmarkedIds']);
       final completed = _stringSet(decoded['completedTopicIds']);
       final searchHistory = _stringList(decoded['searchHistory']);
+      final completedPromptIds = _stringSet(decoded['completedPromptIds']);
       final quizResults = <QuizResult>[];
       final rawResults = decoded['quizResults'];
       if (rawResults is List) {
@@ -87,7 +90,8 @@ class SharedPreferencesProgressStore extends LearningProgressStore {
             quizResults.add(QuizResult(
               score: score,
               total: total,
-              quizId: item['quizId'] is String ? item['quizId'] as String : null,
+              quizId:
+                  item['quizId'] is String ? item['quizId'] as String : null,
             ));
           }
         }
@@ -98,6 +102,7 @@ class SharedPreferencesProgressStore extends LearningProgressStore {
         completedTopicIds: completed,
         quizResults: quizResults,
         searchHistory: searchHistory,
+        completedPromptIds: completedPromptIds,
       );
     } catch (_) {
       return const LearningProgress();
