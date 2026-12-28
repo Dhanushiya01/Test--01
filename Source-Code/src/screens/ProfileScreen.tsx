@@ -65,10 +65,20 @@ export function ProfileScreen() {
         contentContainerStyle={commonStyles.screenContainer}
         showsVerticalScrollIndicator={false}
       >
-        <ScreenHeader
-          title="Profile"
-          subtitle="Manage your account, track statistics, and review your learning journey."
-        />
+        <View style={styles.rowBetween}>
+          <ScreenHeader
+            title="Profile"
+            subtitle="Manage your account, track statistics, and review your learning journey."
+          />
+          <Pressable
+            style={styles.settingsButton}
+            onPress={() => navigation.navigate('Settings')}
+            accessibilityRole="button"
+            accessibilityLabel="Open settings"
+          >
+            <Ionicons name="settings-outline" size={22} color={COLORS.primary} />
+          </Pressable>
+        </View>
 
         {/* Editable User Profile Card */}
         <FadeInView>
@@ -380,6 +390,18 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZES.xs,
     fontWeight: '700',
     color: COLORS.primary,
+  },
+  settingsButton: {
+    width: 42,
+    height: 42,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: SPACING.md,
+    ...SHADOWS.sm,
   },
   savedNote: {
     marginTop: SPACING.sm,

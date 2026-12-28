@@ -12,6 +12,7 @@ import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
 import { SavedItemsScreen } from '../screens/SavedItemsScreen';
+import { SettingsScreen } from '../screens/SettingsScreen';
 import { SplashScreen } from '../screens/SplashScreen';
 import { StudentResponsibilitiesScreen } from '../screens/StudentResponsibilitiesScreen';
 import { StudentResponsibilityDetailScreen } from '../screens/StudentResponsibilityDetailScreen';
@@ -128,6 +129,11 @@ export function AppNavigator() {
         name="GlobalSearch"
         component={GlobalSearchScreen}
         options={{ title: 'Global Search' }}
+      />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{ title: 'Settings' }}
       />
     </Stack.Navigator>
   );
