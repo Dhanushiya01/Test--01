@@ -8,6 +8,24 @@ export type LegalTopic = {
   keyPoints: string[];
 };
 
+export type StudentRightTopic = {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon:
+    | 'school'
+    | 'scale'
+    | 'chatbubbles'
+    | 'lock-closed'
+    | 'shield-checkmark'
+    | 'heart';
+  readTime: string;
+  definition: string;
+  explanation: string;
+  examples: string[];
+  practicalGuidance: string[];
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -20,4 +38,6 @@ export type RootStackParamList = {
   Onboarding: undefined;
   MainTabs: undefined;
   TopicDetail: { topic: LegalTopic };
+  StudentRights: undefined;
+  StudentRightDetail: { right: StudentRightTopic };
 };
