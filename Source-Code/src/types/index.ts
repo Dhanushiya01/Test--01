@@ -26,6 +26,23 @@ export type StudentRightTopic = {
   practicalGuidance: string[];
 };
 
+export type StudentResponsibility = {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon:
+    | 'checkmark-done-circle'
+    | 'calendar'
+    | 'people'
+    | 'ribbon'
+    | 'medkit'
+    | 'phone-portrait'
+    | 'hand-left';
+  readTime: string;
+  explanation: string;
+  examples: string[];
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -40,4 +57,6 @@ export type RootStackParamList = {
   TopicDetail: { topic: LegalTopic };
   StudentRights: undefined;
   StudentRightDetail: { right: StudentRightTopic };
+  StudentResponsibilities: undefined;
+  StudentResponsibilityDetail: { responsibility: StudentResponsibility };
 };
