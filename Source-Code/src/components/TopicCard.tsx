@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
 import { LegalTopic } from '../types';
+import { IconBadge } from './IconBadge';
 
 type TopicCardProps = {
   topic: LegalTopic;
@@ -17,18 +18,21 @@ export function TopicCard({ topic, onPress }: TopicCardProps) {
       accessibilityRole="button"
       accessibilityLabel={`Open ${topic.title}`}
     >
-      <View style={styles.iconWrapper}>
-        <Ionicons name={topic.icon} size={24} color={COLORS.primary} />
-      </View>
+      <IconBadge name={topic.icon} size={23} containerSize={48} />
       <View style={styles.content}>
         <Text style={styles.category}>{topic.category}</Text>
         <Text style={styles.title}>{topic.title}</Text>
         <Text style={styles.summary} numberOfLines={2}>
           {topic.summary}
         </Text>
-        <Text style={styles.meta}>{topic.readTime}</Text>
+        <View style={styles.metaRow}>
+          <Ionicons name="time-outline" size={13} color={COLORS.textMuted} />
+          <Text style={styles.meta}>{topic.readTime}</Text>
+        </View>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={COLORS.textMuted} />
+      <View style={styles.arrowWrap}>
+        <Ionicons name="chevron-forward" size={18} color={COLORS.primary} />
+      </View>
     </Pressable>
   );
 }
@@ -43,34 +47,27 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm + 4,
     borderWidth: 1,
     borderColor: COLORS.border,
+    gap: SPACING.md,
+    ...SHADOWS.sm,
   },
   cardPressed: {
-    opacity: 0.85,
-  },
-  iconWrapper: {
-    width: 48,
-    height: 48,
-    borderRadius: RADIUS.sm,
-    backgroundColor: COLORS.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: SPACING.md,
+    opacity: 0.92,
+    transform: [{ scale: 0.985 }],
   },
   content: {
     flex: 1,
-    marginRight: SPACING.sm,
   },
   category: {
-    fontSize: FONT_SIZES.xs,
-    fontWeight: '600',
-    color: COLORS.accent,
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.secondary,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
   },
   title: {
     fontSize: FONT_SIZES.md,
     fontWeight: '700',
-    color: COLORS.textPrimary,
+    color: COLORS.primary,
     marginTop: 2,
   },
   summary: {
@@ -79,9 +76,23 @@ const styles = StyleSheet.create({
     marginTop: 4,
     lineHeight: 19,
   },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 8,
+  },
   meta: {
     fontSize: FONT_SIZES.xs,
     color: COLORS.textMuted,
-    marginTop: 6,
+    fontWeight: '500',
+  },
+  arrowWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.skySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

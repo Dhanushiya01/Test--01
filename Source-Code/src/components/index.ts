@@ -1,5 +1,8 @@
+export { AppCard } from './AppCard';
 export { CategoryBadge } from './CategoryBadge';
 export { EmptyState } from './EmptyState';
+export { FadeInView } from './FadeInView';
+export { IconBadge } from './IconBadge';
 export { PrimaryButton } from './PrimaryButton';
 export { ScreenHeader } from './ScreenHeader';
 export { SearchBar } from './SearchBar';
