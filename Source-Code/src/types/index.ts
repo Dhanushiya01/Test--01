@@ -123,6 +123,22 @@ export type BookmarkItem = {
   savedAt: string;
 };
 
+export type SearchResultType =
+  | 'Topic'
+  | 'Right'
+  | 'Responsibility'
+  | 'Term'
+  | 'Resource';
+
+export type SearchResultItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  type: SearchResultType;
+  category: string;
+  targetId: string;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -143,4 +159,5 @@ export type RootStackParamList = {
   CategoryDetail: { category: AwarenessCategory };
   DailyChallenge: undefined;
   SavedItems: undefined;
+  GlobalSearch: undefined;
 };
