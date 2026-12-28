@@ -6,6 +6,13 @@ export type LegalTopic = {
   icon: 'shield-checkmark' | 'cart' | 'lock-closed' | 'briefcase' | 'home' | 'car';
   readTime: string;
   keyPoints: string[];
+  introduction: string;
+  meaning: string;
+  studentExamples: string[];
+  practicalSituations: string[];
+  keyTakeaways: string[];
+  relatedTopicIds: string[];
+  sources: string[];
 };
 
 export type StudentRightTopic = {
