@@ -77,6 +77,15 @@ export type AwarenessCategory = {
   actionTips: string[];
 };
 
+export type QuizQuestion = {
+  id: string;
+  category: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: number;
+  explanation: string;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
