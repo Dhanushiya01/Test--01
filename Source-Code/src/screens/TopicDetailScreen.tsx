@@ -2,7 +2,9 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+import { AppCard, FadeInView, IconBadge } from '../components';
+import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import { commonStyles } from '../styles';
 import { RootStackParamList } from '../types';
 
 type TopicDetailRouteProp = RouteProp<RootStackParamList, 'TopicDetail'>;
@@ -12,90 +14,129 @@ export function TopicDetailScreen() {
   const { topic } = route.params;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.badge}>
-        <Text style={styles.badgeText}>{topic.category}</Text>
-      </View>
-
-      <Text style={styles.title}>{topic.title}</Text>
-      <Text style={styles.meta}>{topic.readTime}</Text>
-      <Text style={styles.summary}>{topic.summary}</Text>
-
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Key Takeaways</Text>
-        {topic.keyPoints.map((point, index) => (
-          <View key={index} style={styles.pointRow}>
-            <Ionicons name="checkmark-circle" size={20} color={COLORS.success} />
-            <Text style={styles.pointText}>{point}</Text>
+    <ScrollView
+      style={commonStyles.safeArea}
+      contentContainerStyle={commonStyles.screenContainer}
+      showsVerticalScrollIndicator={false}
+    >
+      <FadeInView>
+        <View style={styles.heroCard}>
+          <View style={styles.heroTopRow}>
+            <IconBadge
+              name={topic.icon}
+              size={24}
+              containerSize={48}
+              color={COLORS.skySoft}
+              backgroundColor={COLORS.primaryLight}
+            />
+            <View style={styles.categoryPill}>
+              <Text style={styles.categoryText}>{topic.category}</Text>
+            </View>
           </View>
-        ))}
-      </View>
+          <Text style={styles.title}>{topic.title}</Text>
+          <View style={styles.metaRow}>
+            <Ionicons name="time-outline" size={14} color={COLORS.skyBorder} />
+            <Text style={styles.meta}>{topic.readTime}</Text>
+          </View>
+          <Text style={styles.summary}>{topic.summary}</Text>
+        </View>
+      </FadeInView>
 
-      <Text style={styles.disclaimer}>
-        Note: This content is for general legal awareness only and does not constitute formal legal advice.
-      </Text>
+      <FadeInView delay={100}>
+        <AppCard style={styles.takeawaysCard}>
+          <Text style={commonStyles.sectionTitle}>Key Takeaways</Text>
+          {topic.keyPoints.map((point, index) => (
+            <View key={index} style={styles.pointRow}>
+              <View style={styles.checkWrap}>
+                <Ionicons name="checkmark" size={14} color={COLORS.secondary} />
+              </View>
+              <Text style={styles.pointText}>{point}</Text>
+            </View>
+          ))}
+        </AppCard>
+      </FadeInView>
+
+      <FadeInView delay={180}>
+        <View style={styles.disclaimerCard}>
+          <Ionicons name="information-circle-outline" size={18} color={COLORS.secondary} />
+          <Text style={styles.disclaimer}>
+            This guide is provided for general legal awareness only and does not constitute formal legal advice.
+          </Text>
+        </View>
+      </FadeInView>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
+  heroCard: {
+    backgroundColor: COLORS.primary,
+    borderRadius: RADIUS.lg,
+    padding: SPACING.lg,
+    marginBottom: SPACING.md,
+    ...SHADOWS.md,
   },
-  content: {
-    padding: SPACING.md,
-    paddingBottom: SPACING.xl,
+  heroTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: SPACING.md,
   },
-  badge: {
-    alignSelf: 'flex-start',
-    backgroundColor: COLORS.accentSoft,
+  categoryPill: {
+    backgroundColor: COLORS.primaryLight,
     paddingHorizontal: SPACING.sm + 4,
-    paddingVertical: SPACING.xs,
+    paddingVertical: SPACING.xs + 1,
     borderRadius: RADIUS.pill,
-    marginBottom: SPACING.sm,
   },
-  badgeText: {
-    fontSize: FONT_SIZES.xs,
+  categoryText: {
+    fontSize: 11,
     fontWeight: '700',
-    color: COLORS.accent,
+    color: COLORS.skySoft,
     textTransform: 'uppercase',
+    letterSpacing: 0.6,
   },
   title: {
     fontSize: FONT_SIZES.xxl,
-    fontWeight: '700',
-    color: COLORS.primary,
+    fontWeight: '800',
+    color: COLORS.surface,
+    letterSpacing: -0.3,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    marginTop: SPACING.xs + 2,
   },
   meta: {
-    marginTop: SPACING.xs,
-    fontSize: FONT_SIZES.sm,
-    color: COLORS.textMuted,
+    fontSize: FONT_SIZES.xs,
+    color: COLORS.skyBorder,
+    fontWeight: '600',
   },
   summary: {
     marginTop: SPACING.md,
     fontSize: FONT_SIZES.md,
-    color: COLORS.textPrimary,
+    color: COLORS.skySoft,
     lineHeight: 24,
   },
-  card: {
-    marginTop: SPACING.lg,
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  sectionTitle: {
-    fontSize: FONT_SIZES.lg,
-    fontWeight: '700',
-    color: COLORS.primary,
-    marginBottom: SPACING.sm + 4,
+  takeawaysCard: {
+    marginBottom: SPACING.md,
   },
   pointRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: SPACING.sm + 2,
-    gap: SPACING.sm,
+    marginBottom: SPACING.sm + 4,
+    gap: SPACING.sm + 2,
+  },
+  checkWrap: {
+    width: 24,
+    height: 24,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.skySoft,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
   },
   pointText: {
     flex: 1,
@@ -103,11 +144,20 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     lineHeight: 21,
   },
+  disclaimerCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: SPACING.sm,
+    backgroundColor: COLORS.skySoft,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    padding: SPACING.md,
+  },
   disclaimer: {
-    marginTop: SPACING.lg,
+    flex: 1,
     fontSize: FONT_SIZES.xs,
-    color: COLORS.textMuted,
-    fontStyle: 'italic',
+    color: COLORS.textSecondary,
     lineHeight: 18,
   },
 });
