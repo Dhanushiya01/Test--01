@@ -151,7 +151,9 @@ export type FontSizePreference = 'small' | 'medium' | 'large';
 export type AppSettings = {
   themeMode: ThemeMode;
   notificationsEnabled: boolean;
+  dailyLegalFactsEnabled: boolean;
   dailyReminderEnabled: boolean;
+  quizRemindersEnabled: boolean;
   fontSize: FontSizePreference;
 };
 

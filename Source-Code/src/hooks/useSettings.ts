@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { settingsStorage } from '../services';
+import { notificationService, settingsStorage } from '../services';
 import { AppSettings, FontSizePreference, ThemeMode } from '../types';
 
 export function useSettings() {
@@ -11,6 +11,7 @@ export function useSettings() {
     setSettings((prev) => {
       const next = { ...prev, ...patch };
       settingsStorage.save(next);
+      void notificationService.syncSchedules(next);
       return next;
     });
   };
@@ -18,8 +19,12 @@ export function useSettings() {
   const setThemeMode = (themeMode: ThemeMode) => updateSettings({ themeMode });
   const setNotificationsEnabled = (notificationsEnabled: boolean) =>
     updateSettings({ notificationsEnabled });
+  const setDailyLegalFactsEnabled = (dailyLegalFactsEnabled: boolean) =>
+    updateSettings({ dailyLegalFactsEnabled });
   const setDailyReminderEnabled = (dailyReminderEnabled: boolean) =>
     updateSettings({ dailyReminderEnabled });
+  const setQuizRemindersEnabled = (quizRemindersEnabled: boolean) =>
+    updateSettings({ quizRemindersEnabled });
   const setFontSize = (fontSize: FontSizePreference) =>
     updateSettings({ fontSize });
 
@@ -27,7 +32,9 @@ export function useSettings() {
     settings,
     setThemeMode,
     setNotificationsEnabled,
+    setDailyLegalFactsEnabled,
     setDailyReminderEnabled,
+    setQuizRemindersEnabled,
     setFontSize,
   };
 }

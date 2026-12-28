@@ -5,7 +5,9 @@ const STORAGE_KEY = 'learna_app_settings_v1';
 export const DEFAULT_SETTINGS: AppSettings = {
   themeMode: 'light',
   notificationsEnabled: true,
+  dailyLegalFactsEnabled: true,
   dailyReminderEnabled: true,
+  quizRemindersEnabled: true,
   fontSize: 'medium',
 };
 

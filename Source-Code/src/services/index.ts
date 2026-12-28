@@ -3,6 +3,7 @@ export { bookmarksStorage } from './bookmarksStorage';
 export { globalSearchService } from './globalSearchService';
 export { legalDictionaryService } from './legalDictionaryService';
 export { legalTopicsService } from './legalTopicsService';
+export { notificationService } from './notificationService';
 export { progressStorage } from './progressStorage';
 export { settingsStorage } from './settingsStorage';
 export { studentResponsibilitiesService } from './studentResponsibilitiesService';
