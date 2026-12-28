@@ -51,6 +51,25 @@ export type LegalTerm = {
   example: string;
 };
 
+export type AwarenessCategory = {
+  id: string;
+  title: string;
+  summary: string;
+  icon:
+    | 'school'
+    | 'library'
+    | 'shield-checkmark'
+    | 'warning'
+    | 'people-circle'
+    | 'cart'
+    | 'lock-closed'
+    | 'checkmark-done-circle';
+  readTime: string;
+  overview: string;
+  keyPoints: string[];
+  actionTips: string[];
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -68,4 +87,5 @@ export type RootStackParamList = {
   StudentResponsibilities: undefined;
   StudentResponsibilityDetail: { responsibility: StudentResponsibility };
   LegalDictionary: undefined;
+  CategoryDetail: { category: AwarenessCategory };
 };
