@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { A11Y } from '../constants/accessibility';
 import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
 type SearchBarProps = {
@@ -16,14 +17,23 @@ export function SearchBar({
 }: SearchBarProps) {
   return (
     <View style={styles.container}>
-      <Ionicons name="search-outline" size={20} color={COLORS.textMuted} />
+      <Ionicons
+        name="search-outline"
+        size={20}
+        color={COLORS.textSecondary}
+        importantForAccessibility="no"
+      />
       <TextInput
         style={styles.input}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={COLORS.textMuted}
+        placeholderTextColor={COLORS.textSecondary}
+        accessibilityRole="search"
         accessibilityLabel={placeholder}
+        accessibilityHint="Type keywords to filter results"
+        allowFontScaling
+        maxFontSizeMultiplier={A11Y.maxFontSizeMultiplier}
         returnKeyType="search"
       />
     </View>
@@ -32,6 +42,7 @@ export function SearchBar({
 
 const styles = StyleSheet.create({
   container: {
+    minHeight: A11Y.minTouchTarget,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.surface,
@@ -39,7 +50,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm + 2,
+    paddingVertical: SPACING.sm,
     gap: SPACING.sm,
   },
   input: {

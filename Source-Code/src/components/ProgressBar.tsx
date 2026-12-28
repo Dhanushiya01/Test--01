@@ -7,6 +7,7 @@ type ProgressBarProps = {
   height?: number;
   trackColor?: string;
   fillColor?: string;
+  accessibilityLabel?: string;
 };
 
 export function ProgressBar({
@@ -14,15 +15,22 @@ export function ProgressBar({
   height = 8,
   trackColor = COLORS.skySoft,
   fillColor = COLORS.secondary,
+  accessibilityLabel = 'Progress',
 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(1, progress));
+  const percent = Math.round(clamped * 100);
 
   return (
-    <View style={[styles.track, { height, backgroundColor: trackColor }]}>
+    <View
+      style={[styles.track, { height, backgroundColor: trackColor }]}
+      accessibilityRole="progressbar"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityValue={{ min: 0, max: 100, now: percent }}
+    >
       <View
         style={[
           styles.fill,
-          { width: `${Math.round(clamped * 100)}%`, backgroundColor: fillColor },
+          { width: `${percent}%`, backgroundColor: fillColor },
         ]}
       />
     </View>

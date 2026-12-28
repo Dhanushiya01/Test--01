@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { A11Y } from '../constants/accessibility';
 import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
 type EmptyStateProps = {
@@ -15,10 +16,32 @@ export function EmptyState({
   message,
 }: EmptyStateProps) {
   return (
-    <View style={styles.container}>
-      <Ionicons name={icon} size={36} color={COLORS.textMuted} />
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.message}>{message}</Text>
+    <View
+      style={styles.container}
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={`${title}. ${message}`}
+    >
+      <Ionicons
+        name={icon}
+        size={36}
+        color={COLORS.textSecondary}
+        importantForAccessibility="no"
+      />
+      <Text
+        style={styles.title}
+        allowFontScaling
+        maxFontSizeMultiplier={A11Y.maxFontSizeMultiplier}
+      >
+        {title}
+      </Text>
+      <Text
+        style={styles.message}
+        allowFontScaling
+        maxFontSizeMultiplier={A11Y.maxFontSizeMultiplier}
+      >
+        {message}
+      </Text>
     </View>
   );
 }
