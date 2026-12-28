@@ -4,6 +4,7 @@ export { EmptyState } from './EmptyState';
 export { FadeInView } from './FadeInView';
 export { IconBadge } from './IconBadge';
 export { PrimaryButton } from './PrimaryButton';
+export { ProgressBar } from './ProgressBar';
 export { ScreenHeader } from './ScreenHeader';
 export { SearchBar } from './SearchBar';
 export { TopicCard } from './TopicCard';
