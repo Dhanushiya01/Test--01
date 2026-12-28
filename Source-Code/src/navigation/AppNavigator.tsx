@@ -8,6 +8,7 @@ import { DailyChallengeScreen } from '../screens/DailyChallengeScreen';
 import { GlobalSearchScreen } from '../screens/GlobalSearchScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { LegalDictionaryScreen } from '../screens/LegalDictionaryScreen';
+import { LegalHelpScreen } from '../screens/LegalHelpScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
@@ -134,6 +135,11 @@ export function AppNavigator() {
         name="Settings"
         component={SettingsScreen}
         options={{ title: 'Settings' }}
+      />
+      <Stack.Screen
+        name="LegalHelp"
+        component={LegalHelpScreen}
+        options={{ title: 'Legal Help & Guidance' }}
       />
     </Stack.Navigator>
   );

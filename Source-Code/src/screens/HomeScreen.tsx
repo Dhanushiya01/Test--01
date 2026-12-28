@@ -293,6 +293,33 @@ export function HomeScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Legal Help & Guidance Shortcut */}
+        <FadeInView delay={230} style={styles.sectionGap}>
+          <AppCard style={styles.quizCard}>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="call-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.secondary}
+                backgroundColor={COLORS.surface}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Legal Help & Guidance</Text>
+                <Text style={styles.quizSubtitle}>
+                  Official Indian helplines for ragging, cybercrime, harassment & legal aid.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
+              <PrimaryButton
+                label="Get Help & Resources"
+                onPress={() => navigation.navigate('LegalHelp')}
+              />
+            </View>
+          </AppCard>
+        </FadeInView>
+
         {/* Categories */}
         <FadeInView delay={200} style={styles.sectionGap}>
           <View style={styles.sectionHeaderRow}>
