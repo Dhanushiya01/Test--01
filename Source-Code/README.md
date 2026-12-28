@@ -46,7 +46,7 @@ Learna delivers a structured, offline-friendly educational app that presents Ind
 - **User Profile & Learning Progress Dashboard** — Editable name, email, and avatar with validation; stats grid, weekly activity bar chart, achievements, bookmarks preview, and learning history.
 - **Settings & Notifications** — Light/Dark mode toggle, reading font size selector (`Small`, `Medium`, `Large`), granular notification toggles (Expo-ready), privacy info, app info, and logout option.
 - **Legal Help & Guidance** — Official Indian helplines (`1800-180-5522`, `1930`, `181`, `1098`, `112`, `1915`), portals, campus first steps, and a prominent educational disclaimer.
-- **Accessibility** — Screen-reader labels, hints, `progressbar` roles, minimum `44–48px` touch targets, `hitSlop`, high-contrast palette, and controlled font scaling.
+- **Accessibility & Responsiveness** — Screen-reader labels, hints, `progressbar` roles, minimum `44–48px` touch targets, `hitSlop`, high-contrast palette, controlled font scaling, centered `maxWidth: 720` layout container, and Android status bar/keyboard configuration (`#0F2A4A`, `pan`).
 
 ---
 
