@@ -97,6 +97,24 @@ export type DailyChallenge = {
   legalFact: string;
 };
 
+export type Achievement = {
+  id: string;
+  title: string;
+  description: string;
+  icon: 'trophy' | 'flame' | 'book' | 'school' | 'shield-checkmark' | 'star';
+  unlocked: boolean;
+};
+
+export type LearningProgress = {
+  completedTopics: number;
+  totalTopics: number;
+  bestQuizScore: number;
+  totalQuizQuestions: number;
+  totalLearningMinutes: number;
+  dailyStreak: number;
+  weeklyMinutes: number[];
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
