@@ -14,6 +14,13 @@
 **/keylogger/Windows/*.obj
 **/keylogger/Windows/*.pdb
 
+# Node / Expo build output
+**/node_modules/
+**/.expo/
+**/.expo-shared/
+**/dist/
+**/web-build/
+
 # OS noise
 .DS_Store
 Thumbs.db
