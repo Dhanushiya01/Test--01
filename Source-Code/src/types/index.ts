@@ -16,6 +16,8 @@ export type RootTabParamList = {
 };
 
 export type RootStackParamList = {
+  Splash: undefined;
+  Onboarding: undefined;
   MainTabs: undefined;
   TopicDetail: { topic: LegalTopic };
 };

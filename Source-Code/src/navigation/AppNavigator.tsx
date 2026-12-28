@@ -4,8 +4,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/theme';
 import { HomeScreen } from '../screens/HomeScreen';
+import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
+import { SplashScreen } from '../screens/SplashScreen';
 import { TopicDetailScreen } from '../screens/TopicDetailScreen';
 import { TopicsScreen } from '../screens/TopicsScreen';
 import { RootStackParamList, RootTabParamList } from '../types';
@@ -46,6 +48,7 @@ function MainTabs() {
 export function AppNavigator() {
   return (
     <Stack.Navigator
+      initialRouteName="Splash"
       screenOptions={{
         headerStyle: { backgroundColor: COLORS.primary },
         headerTintColor: COLORS.surface,
@@ -53,9 +56,19 @@ export function AppNavigator() {
       }}
     >
       <Stack.Screen
+        name="Splash"
+        component={SplashScreen}
+        options={{ headerShown: false, animation: 'fade' }}
+      />
+      <Stack.Screen
+        name="Onboarding"
+        component={OnboardingScreen}
+        options={{ headerShown: false, animation: 'fade' }}
+      />
+      <Stack.Screen
         name="MainTabs"
         component={MainTabs}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, animation: 'fade' }}
       />
       <Stack.Screen
         name="TopicDetail"
