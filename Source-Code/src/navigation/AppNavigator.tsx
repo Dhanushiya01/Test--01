@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/theme';
 import { CategoryDetailScreen } from '../screens/CategoryDetailScreen';
 import { DailyChallengeScreen } from '../screens/DailyChallengeScreen';
+import { GlobalSearchScreen } from '../screens/GlobalSearchScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { LegalDictionaryScreen } from '../screens/LegalDictionaryScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
@@ -122,6 +123,11 @@ export function AppNavigator() {
         name="SavedItems"
         component={SavedItemsScreen}
         options={{ title: 'Saved Items' }}
+      />
+      <Stack.Screen
+        name="GlobalSearch"
+        component={GlobalSearchScreen}
+        options={{ title: 'Global Search' }}
       />
     </Stack.Navigator>
   );

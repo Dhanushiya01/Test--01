@@ -82,6 +82,16 @@ export function HomeScreen() {
             onChangeText={setSearchQuery}
             placeholder="Search rights, laws, or topics..."
           />
+          <Pressable
+            style={styles.globalSearchLink}
+            onPress={() => navigation.navigate('GlobalSearch')}
+            accessibilityRole="button"
+          >
+            <Ionicons name="compass-outline" size={15} color={COLORS.secondary} />
+            <Text style={styles.globalSearchText}>
+              Open Global Search (topics, rights, terms & resources)
+            </Text>
+          </Pressable>
         </FadeInView>
 
         {/* Daily Legal Awareness Tip */}
@@ -390,6 +400,18 @@ const styles = StyleSheet.create({
   },
   sectionGap: {
     marginBottom: SPACING.md + 4,
+  },
+  globalSearchLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: SPACING.sm,
+    paddingHorizontal: SPACING.xs,
+  },
+  globalSearchText: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.secondary,
   },
   tipBanner: {
     backgroundColor: COLORS.primary,
