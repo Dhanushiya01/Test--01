@@ -86,6 +86,17 @@ export type QuizQuestion = {
   explanation: string;
 };
 
+export type DailyChallenge = {
+  id: string;
+  title: string;
+  category: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: number;
+  explanation: string;
+  legalFact: string;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -104,4 +115,5 @@ export type RootStackParamList = {
   StudentResponsibilityDetail: { responsibility: StudentResponsibility };
   LegalDictionary: undefined;
   CategoryDetail: { category: AwarenessCategory };
+  DailyChallenge: undefined;
 };
