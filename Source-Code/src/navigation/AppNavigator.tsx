@@ -8,6 +8,8 @@ import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
 import { SplashScreen } from '../screens/SplashScreen';
+import { StudentRightDetailScreen } from '../screens/StudentRightDetailScreen';
+import { StudentRightsScreen } from '../screens/StudentRightsScreen';
 import { TopicDetailScreen } from '../screens/TopicDetailScreen';
 import { TopicsScreen } from '../screens/TopicsScreen';
 import { RootStackParamList, RootTabParamList } from '../types';
@@ -74,6 +76,16 @@ export function AppNavigator() {
         name="TopicDetail"
         component={TopicDetailScreen}
         options={({ route }) => ({ title: route.params.topic.title })}
+      />
+      <Stack.Screen
+        name="StudentRights"
+        component={StudentRightsScreen}
+        options={{ title: 'Student Rights' }}
+      />
+      <Stack.Screen
+        name="StudentRightDetail"
+        component={StudentRightDetailScreen}
+        options={({ route }) => ({ title: route.params.right.title })}
       />
     </Stack.Navigator>
   );

@@ -148,6 +148,33 @@ export function HomeScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Student Rights Module Shortcut */}
+        <FadeInView delay={185} style={styles.sectionGap}>
+          <AppCard>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="shield-checkmark-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.primary}
+                backgroundColor={COLORS.skySoft}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Student Rights Module</Text>
+                <Text style={styles.quizSubtitle}>
+                  Education, equality, privacy, expression, and campus safety guides.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
+              <PrimaryButton
+                label="Explore Student Rights"
+                onPress={() => navigation.navigate('StudentRights')}
+              />
+            </View>
+          </AppCard>
+        </FadeInView>
+
         {/* Categories */}
         <FadeInView delay={200} style={styles.sectionGap}>
           <View style={styles.sectionHeaderRow}>
