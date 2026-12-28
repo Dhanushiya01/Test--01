@@ -256,6 +256,33 @@ export function HomeScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Saved Items Shortcut */}
+        <FadeInView delay={220} style={styles.sectionGap}>
+          <AppCard>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="bookmark-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.primary}
+                backgroundColor={COLORS.skySoft}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Saved Bookmarks</Text>
+                <Text style={styles.quizSubtitle}>
+                  Revisit your saved topics, definitions, and study materials.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
+              <PrimaryButton
+                label="View Saved Items"
+                onPress={() => navigation.navigate('SavedItems')}
+              />
+            </View>
+          </AppCard>
+        </FadeInView>
+
         {/* Categories */}
         <FadeInView delay={200} style={styles.sectionGap}>
           <View style={styles.sectionHeaderRow}>

@@ -10,6 +10,7 @@ import { LegalDictionaryScreen } from '../screens/LegalDictionaryScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
+import { SavedItemsScreen } from '../screens/SavedItemsScreen';
 import { SplashScreen } from '../screens/SplashScreen';
 import { StudentResponsibilitiesScreen } from '../screens/StudentResponsibilitiesScreen';
 import { StudentResponsibilityDetailScreen } from '../screens/StudentResponsibilityDetailScreen';
@@ -116,6 +117,11 @@ export function AppNavigator() {
         name="DailyChallenge"
         component={DailyChallengeScreen}
         options={{ title: 'Daily Challenge' }}
+      />
+      <Stack.Screen
+        name="SavedItems"
+        component={SavedItemsScreen}
+        options={{ title: 'Saved Items' }}
       />
     </Stack.Navigator>
   );
