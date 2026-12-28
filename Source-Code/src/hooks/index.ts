@@ -1,0 +1,1 @@
+export { useLegalTopics } from './useLegalTopics';

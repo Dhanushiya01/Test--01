@@ -1,0 +1,31 @@
+import { StyleSheet } from 'react-native';
+import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+
+export const commonStyles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+  screenContainer: {
+    padding: SPACING.md,
+    paddingBottom: SPACING.xl,
+  },
+  card: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  sectionTitle: {
+    fontSize: FONT_SIZES.lg,
+    fontWeight: '700',
+    color: COLORS.primary,
+    marginBottom: SPACING.sm + 4,
+  },
+  bodyText: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.textSecondary,
+    lineHeight: 20,
+  },
+});

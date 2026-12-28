@@ -1,0 +1,1 @@
+export { legalTopicsService } from './legalTopicsService';
