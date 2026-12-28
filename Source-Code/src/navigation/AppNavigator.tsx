@@ -32,10 +32,17 @@ function MainTabs() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textMuted,
+        tabBarInactiveTintColor: COLORS.textSecondary,
         tabBarStyle: {
           backgroundColor: COLORS.surface,
           borderTopColor: COLORS.border,
+          minHeight: 60,
+          paddingBottom: 6,
+          paddingTop: 4,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '600',
         },
         tabBarIcon: ({ color, size, focused }) => {
           const icons: Record<keyof RootTabParamList, keyof typeof Ionicons.glyphMap> = {
@@ -48,10 +55,26 @@ function MainTabs() {
         },
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Topics" component={TopicsScreen} />
-      <Tab.Screen name="Quiz" component={QuizScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{ tabBarAccessibilityLabel: 'Home dashboard tab' }}
+      />
+      <Tab.Screen
+        name="Topics"
+        component={TopicsScreen}
+        options={{ tabBarAccessibilityLabel: 'Legal categories tab' }}
+      />
+      <Tab.Screen
+        name="Quiz"
+        component={QuizScreen}
+        options={{ tabBarAccessibilityLabel: 'Legal awareness quiz tab' }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{ tabBarAccessibilityLabel: 'Profile and progress tab' }}
+      />
     </Tab.Navigator>
   );
 }

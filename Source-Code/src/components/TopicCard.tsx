@@ -16,7 +16,8 @@ export function TopicCard({ topic, onPress }: TopicCardProps) {
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Open ${topic.title}`}
+      accessibilityLabel={`${topic.title}, ${topic.category}, ${topic.readTime}. ${topic.summary}`}
+      accessibilityHint="Opens detailed legal awareness guide"
     >
       <IconBadge name={topic.icon} size={23} containerSize={48} />
       <View style={styles.content}>
