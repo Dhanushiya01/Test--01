@@ -1,17 +1,28 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { AppCard, FadeInView, IconBadge } from '../components';
 import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import { legalTopicsService } from '../services';
 import { commonStyles } from '../styles';
 import { RootStackParamList } from '../types';
 
 type TopicDetailRouteProp = RouteProp<RootStackParamList, 'TopicDetail'>;
+type TopicDetailNavProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'TopicDetail'
+>;
 
 export function TopicDetailScreen() {
   const route = useRoute<TopicDetailRouteProp>();
+  const navigation = useNavigation<TopicDetailNavProp>();
   const { topic } = route.params;
+
+  const relatedTopics = topic.relatedTopicIds
+    .map((id) => legalTopicsService.getTopicById(id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <ScrollView
@@ -42,25 +53,118 @@ export function TopicDetailScreen() {
         </View>
       </FadeInView>
 
+      <FadeInView delay={60}>
+        <AppCard style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>Topic Introduction</Text>
+          <Text style={styles.bodyText}>{topic.introduction}</Text>
+        </AppCard>
+      </FadeInView>
+
       <FadeInView delay={100}>
-        <AppCard style={styles.takeawaysCard}>
-          <Text style={commonStyles.sectionTitle}>Key Takeaways</Text>
+        <AppCard style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>Meaning</Text>
+          <Text style={styles.bodyText}>{topic.meaning}</Text>
+        </AppCard>
+      </FadeInView>
+
+      <FadeInView delay={140}>
+        <AppCard style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>Important Points</Text>
           {topic.keyPoints.map((point, index) => (
-            <View key={index} style={styles.pointRow}>
-              <View style={styles.checkWrap}>
-                <Ionicons name="checkmark" size={14} color={COLORS.secondary} />
-              </View>
-              <Text style={styles.pointText}>{point}</Text>
+            <View key={index} style={styles.listRow}>
+              <View style={styles.bulletDot} />
+              <Text style={styles.listText}>{point}</Text>
             </View>
           ))}
         </AppCard>
       </FadeInView>
 
-      <FadeInView delay={180}>
+      <FadeInView delay={170}>
+        <AppCard style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>Student Examples</Text>
+          {topic.studentExamples.map((example, index) => (
+            <View key={index} style={styles.listRow}>
+              <Ionicons name="school-outline" size={16} color={COLORS.secondary} />
+              <Text style={styles.listText}>{example}</Text>
+            </View>
+          ))}
+        </AppCard>
+      </FadeInView>
+
+      <FadeInView delay={200}>
+        <AppCard style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>Practical Situations</Text>
+          {topic.practicalSituations.map((situation, index) => (
+            <View key={index} style={styles.listRow}>
+              <Ionicons name="briefcase-outline" size={16} color={COLORS.primary} />
+              <Text style={styles.listText}>{situation}</Text>
+            </View>
+          ))}
+        </AppCard>
+      </FadeInView>
+
+      <FadeInView delay={230}>
+        <AppCard style={styles.takeawaysCard}>
+          <Text style={styles.sectionTitle}>Key Takeaways</Text>
+          {topic.keyTakeaways.map((takeaway, index) => (
+            <View key={index} style={styles.listRow}>
+              <View style={styles.checkWrap}>
+                <Ionicons name="checkmark" size={13} color={COLORS.secondary} />
+              </View>
+              <Text style={styles.listText}>{takeaway}</Text>
+            </View>
+          ))}
+        </AppCard>
+      </FadeInView>
+
+      {relatedTopics.length > 0 ? (
+        <FadeInView delay={260}>
+          <Text style={commonStyles.sectionTitle}>Related Topics</Text>
+          <View style={styles.relatedWrap}>
+            {relatedTopics.map((related) => (
+              <Pressable
+                key={related.id}
+                style={({ pressed }) => [
+                  styles.relatedChip,
+                  pressed && styles.pressed,
+                ]}
+                onPress={() =>
+                  navigation.push('TopicDetail', { topic: related })
+                }
+                accessibilityRole="button"
+              >
+                <Ionicons
+                  name={related.icon}
+                  size={15}
+                  color={COLORS.primary}
+                />
+                <Text style={styles.relatedText}>{related.title}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </FadeInView>
+      ) : null}
+
+      <FadeInView delay={290}>
+        <AppCard style={styles.sourcesCard}>
+          <Text style={styles.sourcesTitle}>Source References</Text>
+          {topic.sources.map((source, index) => (
+            <Text key={index} style={styles.sourceItem}>
+              • {source}
+            </Text>
+          ))}
+        </AppCard>
+      </FadeInView>
+
+      <FadeInView delay={310}>
         <View style={styles.disclaimerCard}>
-          <Ionicons name="information-circle-outline" size={18} color={COLORS.secondary} />
+          <Ionicons
+            name="information-circle-outline"
+            size={18}
+            color={COLORS.secondary}
+          />
           <Text style={styles.disclaimer}>
-            This guide is provided for general legal awareness only and does not constitute formal legal advice.
+            This guide is provided for general legal awareness in India and does not constitute formal legal advice.
           </Text>
         </View>
       </FadeInView>
@@ -118,31 +222,96 @@ const styles = StyleSheet.create({
     color: COLORS.skySoft,
     lineHeight: 24,
   },
-  takeawaysCard: {
+  sectionCard: {
     marginBottom: SPACING.md,
   },
-  pointRow: {
+  takeawaysCard: {
+    backgroundColor: COLORS.skySoft,
+    borderColor: COLORS.skyBorder,
+    marginBottom: SPACING.md,
+  },
+  sectionTitle: {
+    fontSize: FONT_SIZES.lg,
+    fontWeight: '700',
+    color: COLORS.primary,
+    marginBottom: SPACING.sm,
+  },
+  bodyText: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.textSecondary,
+    lineHeight: 22,
+  },
+  listRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: SPACING.sm + 4,
+    marginBottom: SPACING.sm + 2,
     gap: SPACING.sm + 2,
   },
-  checkWrap: {
-    width: 24,
-    height: 24,
+  bulletDot: {
+    width: 7,
+    height: 7,
     borderRadius: RADIUS.pill,
-    backgroundColor: COLORS.skySoft,
+    backgroundColor: COLORS.secondary,
+    marginTop: 7,
+  },
+  checkWrap: {
+    width: 22,
+    height: 22,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.skyBorder,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
   },
-  pointText: {
+  listText: {
     flex: 1,
     fontSize: FONT_SIZES.sm,
     color: COLORS.textSecondary,
     lineHeight: 21,
+  },
+  relatedWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.sm,
+    marginBottom: SPACING.md,
+  },
+  relatedChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    ...SHADOWS.sm,
+  },
+  relatedText: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  pressed: {
+    opacity: 0.85,
+  },
+  sourcesCard: {
+    marginBottom: SPACING.md,
+    backgroundColor: COLORS.surface,
+  },
+  sourcesTitle: {
+    fontSize: FONT_SIZES.sm,
+    fontWeight: '700',
+    color: COLORS.primary,
+    marginBottom: SPACING.xs + 2,
+  },
+  sourceItem: {
+    fontSize: FONT_SIZES.xs,
+    color: COLORS.textMuted,
+    lineHeight: 19,
+    marginTop: 2,
   },
   disclaimerCard: {
     flexDirection: 'row',
