@@ -1,25 +1,52 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import {
   AppCard,
+  CategoryBadge,
+  EmptyState,
   FadeInView,
+  IconBadge,
   PrimaryButton,
+  ProgressBar,
+  SearchBar,
   TopicCard,
 } from '../components';
 import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
-import { LEGAL_TOPICS } from '../data/legalTopics';
+import { useDashboard } from '../hooks';
 import { commonStyles } from '../styles';
-import { RootStackParamList } from '../types';
+import { LegalTopic, RootStackParamList, RootTabParamList } from '../types';
 
-type HomeNavProp = NativeStackNavigationProp<RootStackParamList>;
+type HomeNavProp = CompositeNavigationProp<
+  BottomTabNavigationProp<RootTabParamList, 'Home'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
 
 export function HomeScreen() {
   const navigation = useNavigation<HomeNavProp>();
-  const featuredTopics = LEGAL_TOPICS.slice(0, 3);
+  const {
+    allTopics,
+    categories,
+    searchQuery,
+    setSearchQuery,
+    selectedCategory,
+    setSelectedCategory,
+    popularTopics,
+    recentlyViewed,
+    recordTopicView,
+    progressRatio,
+  } = useDashboard();
+
+  const openTopic = (topic: LegalTopic) => {
+    recordTopicView(topic);
+    navigation.navigate('TopicDetail', { topic });
+  };
+
+  const progressPercent = Math.round(progressRatio * 100);
 
   return (
     <SafeAreaView style={commonStyles.safeArea} edges={['top']}>
@@ -27,62 +54,162 @@ export function HomeScreen() {
         contentContainerStyle={commonStyles.screenContainer}
         showsVerticalScrollIndicator={false}
       >
+        {/* Welcome Header & Profile Icon */}
         <FadeInView>
-          <View style={styles.heroBanner}>
-            <View style={styles.heroTopRow}>
-              <View style={styles.brandBadge}>
-                <Ionicons name="shield-checkmark" size={18} color={COLORS.skySoft} />
-                <Text style={styles.brandLabel}>LEARNA</Text>
-              </View>
+          <View style={styles.headerRow}>
+            <View style={styles.welcomeWrap}>
+              <Text style={styles.greeting}>Welcome back,</Text>
+              <Text style={styles.userName}>Learna Explorer</Text>
             </View>
-            <Text style={styles.heroTitle}>Know Your Rights with Confidence</Text>
-            <Text style={styles.heroSubtitle}>
-              Clear, reliable legal awareness guides designed for everyday life.
-            </Text>
-            <View style={styles.statsRow}>
-              <View style={styles.statItem}>
-                <Text style={styles.statValue}>{LEGAL_TOPICS.length}</Text>
-                <Text style={styles.statLabel}>Core Guides</Text>
-              </View>
-              <View style={styles.statDivider} />
-              <View style={styles.statItem}>
-                <Text style={styles.statValue}>5 min</Text>
-                <Text style={styles.statLabel}>Avg. Read</Text>
-              </View>
-              <View style={styles.statDivider} />
-              <View style={styles.statItem}>
-                <Text style={styles.statValue}>Free</Text>
-                <Text style={styles.statLabel}>Access</Text>
-              </View>
-            </View>
+            <Pressable
+              style={({ pressed }) => [
+                styles.profileButton,
+                pressed && styles.pressed,
+              ]}
+              onPress={() => navigation.navigate('Profile')}
+              accessibilityRole="button"
+              accessibilityLabel="Open profile"
+            >
+              <Ionicons name="person" size={22} color={COLORS.primary} />
+            </Pressable>
           </View>
         </FadeInView>
 
-        <FadeInView delay={100}>
-          <AppCard style={styles.tipCard}>
+        {/* Search Bar */}
+        <FadeInView delay={60} style={styles.sectionGap}>
+          <SearchBar
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder="Search rights, laws, or topics..."
+          />
+        </FadeInView>
+
+        {/* Daily Legal Awareness Tip */}
+        <FadeInView delay={100} style={styles.sectionGap}>
+          <View style={styles.tipBanner}>
             <View style={styles.tipHeader}>
-              <Ionicons name="bulb-outline" size={18} color={COLORS.secondary} />
-              <Text style={styles.tipLabel}>DAILY LEGAL TIP</Text>
+              <Ionicons name="bulb-outline" size={18} color={COLORS.skySoft} />
+              <Text style={styles.tipLabel}>DAILY LEGAL AWARENESS TIP</Text>
             </View>
             <Text style={styles.tipText}>
               Always request a written agreement or official receipt for major purchases, leases, and financial transactions.
             </Text>
-            <View style={styles.tipAction}>
+            <Pressable
+              style={({ pressed }) => [styles.tipLink, pressed && styles.pressed]}
+              onPress={() => openTopic(allTopics[0])}
+              accessibilityRole="button"
+            >
+              <Text style={styles.tipLinkText}>Read Fundamental Rights</Text>
+              <Ionicons name="arrow-forward" size={16} color={COLORS.surface} />
+            </Pressable>
+          </View>
+        </FadeInView>
+
+        {/* Learning Progress */}
+        <FadeInView delay={140} style={styles.sectionGap}>
+          <AppCard>
+            <View style={styles.progressHeader}>
+              <Text style={styles.cardTitle}>Learning Progress</Text>
+              <Text style={styles.progressBadge}>{progressPercent}%</Text>
+            </View>
+            <Text style={styles.progressSubtitle}>
+              {recentlyViewed.length} of {allTopics.length} core legal guides explored
+            </Text>
+            <View style={styles.progressBarWrap}>
+              <ProgressBar progress={progressRatio} height={9} />
+            </View>
+          </AppCard>
+        </FadeInView>
+
+        {/* Quiz Shortcut */}
+        <FadeInView delay={170} style={styles.sectionGap}>
+          <AppCard style={styles.quizCard}>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="school-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.secondary}
+                backgroundColor={COLORS.surface}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Test Your Legal Knowledge</Text>
+                <Text style={styles.quizSubtitle}>
+                  Quick scenario-based quizzes to reinforce your rights.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
               <PrimaryButton
-                label="Explore Fundamental Rights"
-                onPress={() => navigation.navigate('TopicDetail', { topic: LEGAL_TOPICS[0] })}
+                label="Start Quiz"
+                onPress={() => navigation.navigate('Quiz')}
               />
             </View>
           </AppCard>
         </FadeInView>
 
-        <FadeInView delay={180}>
-          <Text style={commonStyles.sectionTitle}>Featured Topics</Text>
-          {featuredTopics.map((topic) => (
+        {/* Categories */}
+        <FadeInView delay={200} style={styles.sectionGap}>
+          <View style={styles.sectionHeaderRow}>
+            <Text style={commonStyles.sectionTitle}>Categories</Text>
+            <Pressable
+              onPress={() => navigation.navigate('Topics')}
+              accessibilityRole="button"
+            >
+              <Text style={styles.seeAllText}>See All</Text>
+            </Pressable>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.categoriesRow}
+          >
+            {categories.map((category) => (
+              <CategoryBadge
+                key={category}
+                label={category}
+                active={selectedCategory === category}
+                onPress={() => setSelectedCategory(category)}
+              />
+            ))}
+          </ScrollView>
+        </FadeInView>
+
+        {/* Popular Topics */}
+        <FadeInView delay={230} style={styles.sectionGap}>
+          <View style={styles.sectionHeaderRow}>
+            <Text style={commonStyles.sectionTitle}>Popular Topics</Text>
+            <Pressable
+              onPress={() => navigation.navigate('Topics')}
+              accessibilityRole="button"
+            >
+              <Text style={styles.seeAllText}>Browse All</Text>
+            </Pressable>
+          </View>
+          {popularTopics.length > 0 ? (
+            popularTopics.slice(0, 3).map((topic) => (
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                onPress={() => openTopic(topic)}
+              />
+            ))
+          ) : (
+            <EmptyState
+              title="No matching topics"
+              message="Try clearing your search or choosing another category."
+            />
+          )}
+        </FadeInView>
+
+        {/* Recently Viewed Topics */}
+        <FadeInView delay={260}>
+          <Text style={commonStyles.sectionTitle}>Recently Viewed</Text>
+          {recentlyViewed.map((topic) => (
             <TopicCard
-              key={topic.id}
+              key={`recent-${topic.id}`}
               topic={topic}
-              onPress={() => navigation.navigate('TopicDetail', { topic })}
+              onPress={() => openTopic(topic)}
             />
           ))}
         </FadeInView>
@@ -92,79 +219,48 @@ export function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  heroBanner: {
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: SPACING.md,
+  },
+  welcomeWrap: {
+    flex: 1,
+  },
+  greeting: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.textSecondary,
+    fontWeight: '500',
+  },
+  userName: {
+    fontSize: FONT_SIZES.xxl,
+    fontWeight: '800',
+    color: COLORS.primary,
+    letterSpacing: -0.3,
+  },
+  profileButton: {
+    width: 44,
+    height: 44,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...SHADOWS.sm,
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+  sectionGap: {
+    marginBottom: SPACING.md + 4,
+  },
+  tipBanner: {
     backgroundColor: COLORS.primary,
     borderRadius: RADIUS.lg,
     padding: SPACING.lg,
-    marginBottom: SPACING.md,
     ...SHADOWS.md,
-  },
-  heroTopRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: SPACING.md,
-  },
-  brandBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: COLORS.primaryLight,
-    paddingHorizontal: SPACING.sm + 4,
-    paddingVertical: SPACING.xs + 2,
-    borderRadius: RADIUS.pill,
-  },
-  brandLabel: {
-    color: COLORS.skySoft,
-    fontSize: FONT_SIZES.xs,
-    fontWeight: '700',
-    letterSpacing: 1.2,
-  },
-  heroTitle: {
-    color: COLORS.surface,
-    fontSize: FONT_SIZES.xxl,
-    fontWeight: '800',
-    lineHeight: 34,
-    letterSpacing: -0.4,
-  },
-  heroSubtitle: {
-    color: COLORS.skyBorder,
-    fontSize: FONT_SIZES.sm,
-    lineHeight: 21,
-    marginTop: SPACING.sm,
-  },
-  statsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: SPACING.lg,
-    paddingTop: SPACING.md,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.primaryLight,
-  },
-  statItem: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  statValue: {
-    color: COLORS.surface,
-    fontSize: FONT_SIZES.lg,
-    fontWeight: '700',
-  },
-  statLabel: {
-    color: COLORS.skyBorder,
-    fontSize: FONT_SIZES.xs,
-    marginTop: 2,
-  },
-  statDivider: {
-    width: 1,
-    height: 28,
-    backgroundColor: COLORS.primaryLight,
-  },
-  tipCard: {
-    backgroundColor: COLORS.skySoft,
-    borderColor: COLORS.skyBorder,
-    marginBottom: SPACING.lg,
   },
   tipHeader: {
     flexDirection: 'row',
@@ -173,17 +269,94 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.xs + 2,
   },
   tipLabel: {
-    fontSize: FONT_SIZES.xs,
+    fontSize: 11,
     fontWeight: '700',
-    color: COLORS.secondary,
+    color: COLORS.skyBorder,
     letterSpacing: 0.9,
   },
   tipText: {
-    fontSize: FONT_SIZES.sm,
-    color: COLORS.textPrimary,
-    lineHeight: 22,
+    fontSize: FONT_SIZES.md,
+    color: COLORS.surface,
+    lineHeight: 23,
   },
-  tipAction: {
+  tipLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     marginTop: SPACING.md,
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.primaryLight,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.xs + 4,
+    borderRadius: RADIUS.pill,
+  },
+  tipLinkText: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.surface,
+  },
+  progressHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  cardTitle: {
+    fontSize: FONT_SIZES.md,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  progressBadge: {
+    fontSize: FONT_SIZES.sm,
+    fontWeight: '800',
+    color: COLORS.secondary,
+  },
+  progressSubtitle: {
+    fontSize: FONT_SIZES.xs,
+    color: COLORS.textSecondary,
+    marginTop: SPACING.xs,
+  },
+  progressBarWrap: {
+    marginTop: SPACING.sm + 2,
+  },
+  quizCard: {
+    backgroundColor: COLORS.skySoft,
+    borderColor: COLORS.skyBorder,
+  },
+  quizRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  quizTextWrap: {
+    flex: 1,
+  },
+  quizTitle: {
+    fontSize: FONT_SIZES.md,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  quizSubtitle: {
+    fontSize: FONT_SIZES.xs,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+    lineHeight: 18,
+  },
+  quizButtonWrap: {
+    marginTop: SPACING.md,
+  },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  seeAllText: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.secondary,
+    marginBottom: SPACING.sm + 4,
+  },
+  categoriesRow: {
+    gap: SPACING.sm,
+    paddingBottom: 2,
   },
 });
