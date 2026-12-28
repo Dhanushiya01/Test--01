@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/theme';
 import { CategoryDetailScreen } from '../screens/CategoryDetailScreen';
+import { DailyChallengeScreen } from '../screens/DailyChallengeScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { LegalDictionaryScreen } from '../screens/LegalDictionaryScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
@@ -110,6 +111,11 @@ export function AppNavigator() {
         name="CategoryDetail"
         component={CategoryDetailScreen}
         options={({ route }) => ({ title: route.params.category.title })}
+      />
+      <Stack.Screen
+        name="DailyChallenge"
+        component={DailyChallengeScreen}
+        options={{ title: 'Daily Challenge' }}
       />
     </Stack.Navigator>
   );

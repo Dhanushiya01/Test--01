@@ -229,6 +229,33 @@ export function HomeScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Daily Legal Awareness Challenge Shortcut */}
+        <FadeInView delay={210} style={styles.sectionGap}>
+          <AppCard style={styles.quizCard}>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="flame-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.secondary}
+                backgroundColor={COLORS.surface}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Daily Legal Challenge</Text>
+                <Text style={styles.quizSubtitle}>
+                  Answer today’s question, learn a legal fact, and build your streak.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
+              <PrimaryButton
+                label="Start Today's Challenge"
+                onPress={() => navigation.navigate('DailyChallenge')}
+              />
+            </View>
+          </AppCard>
+        </FadeInView>
+
         {/* Categories */}
         <FadeInView delay={200} style={styles.sectionGap}>
           <View style={styles.sectionHeaderRow}>
