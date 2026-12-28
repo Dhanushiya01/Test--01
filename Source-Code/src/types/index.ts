@@ -157,6 +157,23 @@ export type AppSettings = {
   fontSize: FontSizePreference;
 };
 
+export type HelpResource = {
+  id: string;
+  issue: string;
+  title: string;
+  description: string;
+  guidance: string;
+  helpline?: string;
+  website?: string;
+  icon:
+    | 'warning'
+    | 'shield-checkmark'
+    | 'people-circle'
+    | 'call'
+    | 'cart'
+    | 'scale';
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -179,4 +196,5 @@ export type RootStackParamList = {
   SavedItems: undefined;
   GlobalSearch: undefined;
   Settings: undefined;
+  LegalHelp: undefined;
 };
