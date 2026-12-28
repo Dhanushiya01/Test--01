@@ -1,4 +1,4 @@
-import { DailyChallenge } from '../types';
+import type { DailyChallenge } from '../types';
 
 export const DAILY_CHALLENGES: DailyChallenge[] = [
   {

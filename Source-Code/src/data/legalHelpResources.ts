@@ -1,4 +1,4 @@
-import { HelpResource } from '../types';
+import type { HelpResource } from '../types';
 
 export const LEGAL_HELP_RESOURCES: HelpResource[] = [
   {

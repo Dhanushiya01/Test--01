@@ -1,4 +1,4 @@
-import { QuizQuestion } from '../types';
+import type { QuizQuestion } from '../types';
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // Constitutional Rights (8)
