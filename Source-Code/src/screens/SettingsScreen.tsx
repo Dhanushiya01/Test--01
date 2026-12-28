@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { FadeInView } from '../components';
 import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
 import { useSettings } from '../hooks';
+import { notificationService } from '../services';
 import { FontSizePreference, RootStackParamList } from '../types';
 
 type SettingsNavProp = NativeStackNavigationProp<RootStackParamList, 'Settings'>;
@@ -30,9 +31,16 @@ export function SettingsScreen() {
     settings,
     setThemeMode,
     setNotificationsEnabled,
+    setDailyLegalFactsEnabled,
     setDailyReminderEnabled,
+    setQuizRemindersEnabled,
     setFontSize,
   } = useSettings();
+
+  const handlePreviewNotification = () => {
+    const preview = notificationService.getPreviewCopy('daily_legal_fact');
+    Alert.alert(preview.title, preview.body);
+  };
 
   const isDark = settings.themeMode === 'dark';
   const bg = isDark ? '#0B192C' : COLORS.background;
@@ -194,7 +202,27 @@ export function SettingsScreen() {
           <View style={styles.switchRow}>
             <View style={styles.switchTextWrap}>
               <Text style={[styles.rowTitle, { color: textPrimary }]}>
-                Daily Challenge Reminder
+                Daily Legal Facts
+              </Text>
+              <Text style={[styles.rowDesc, { color: textSecondary }]}>
+                Receive one concise Indian legal fact every day.
+              </Text>
+            </View>
+            <Switch
+              value={settings.dailyLegalFactsEnabled}
+              disabled={!settings.notificationsEnabled}
+              onValueChange={setDailyLegalFactsEnabled}
+              trackColor={{ false: COLORS.border, true: COLORS.sky }}
+              thumbColor={COLORS.surface}
+            />
+          </View>
+
+          <View style={[styles.divider, { backgroundColor: border }]} />
+
+          <View style={styles.switchRow}>
+            <View style={styles.switchTextWrap}>
+              <Text style={[styles.rowTitle, { color: textPrimary }]}>
+                Learning & Daily Challenge Reminders
               </Text>
               <Text style={[styles.rowDesc, { color: textSecondary }]}>
                 Gentle reminder to keep your daily streak active.
@@ -202,11 +230,43 @@ export function SettingsScreen() {
             </View>
             <Switch
               value={settings.dailyReminderEnabled}
+              disabled={!settings.notificationsEnabled}
               onValueChange={setDailyReminderEnabled}
               trackColor={{ false: COLORS.border, true: COLORS.sky }}
               thumbColor={COLORS.surface}
             />
           </View>
+
+          <View style={[styles.divider, { backgroundColor: border }]} />
+
+          <View style={styles.switchRow}>
+            <View style={styles.switchTextWrap}>
+              <Text style={[styles.rowTitle, { color: textPrimary }]}>
+                Quiz Reminders
+              </Text>
+              <Text style={[styles.rowDesc, { color: textSecondary }]}>
+                Practice reminders for the 50-question legal quiz.
+              </Text>
+            </View>
+            <Switch
+              value={settings.quizRemindersEnabled}
+              disabled={!settings.notificationsEnabled}
+              onValueChange={setQuizRemindersEnabled}
+              trackColor={{ false: COLORS.border, true: COLORS.sky }}
+              thumbColor={COLORS.surface}
+            />
+          </View>
+
+          <Pressable
+            style={[styles.segmentButton, styles.topGap, { borderColor: COLORS.skyBorder, backgroundColor: COLORS.skySoft }]}
+            onPress={handlePreviewNotification}
+            accessibilityRole="button"
+          >
+            <Ionicons name="notifications-outline" size={16} color={COLORS.primary} />
+            <Text style={[styles.segmentText, { color: COLORS.primary }]}>
+              Preview Notification
+            </Text>
+          </Pressable>
         </View>
       </FadeInView>
 
