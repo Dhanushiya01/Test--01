@@ -43,6 +43,14 @@ export type StudentResponsibility = {
   examples: string[];
 };
 
+export type LegalTerm = {
+  id: string;
+  term: string;
+  category: string;
+  definition: string;
+  example: string;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -59,4 +67,5 @@ export type RootStackParamList = {
   StudentRightDetail: { right: StudentRightTopic };
   StudentResponsibilities: undefined;
   StudentResponsibilityDetail: { responsibility: StudentResponsibility };
+  LegalDictionary: undefined;
 };
