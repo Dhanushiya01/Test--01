@@ -1,5 +1,7 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -11,10 +13,32 @@ import {
   ScreenHeader,
 } from '../components';
 import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
-import { useLearningProgress } from '../hooks';
+import { useBookmarks, useLearningProgress, useUserProfile } from '../hooks';
+import { legalTopicsService } from '../services';
+import { AVATAR_OPTIONS } from '../services/userProfileStorage';
 import { commonStyles } from '../styles';
+import { RootStackParamList } from '../types';
+
+type ProfileNavProp = NativeStackNavigationProp<RootStackParamList>;
 
 export function ProfileScreen() {
+  const navigation = useNavigation<ProfileNavProp>();
+  const {
+    profile,
+    nameInput,
+    setNameInput,
+    emailInput,
+    setEmailInput,
+    avatarId,
+    setAvatarId,
+    isEditing,
+    errors,
+    savedMessage,
+    startEditing,
+    cancelEditing,
+    saveProfile,
+  } = useUserProfile();
+
   const {
     progress,
     topicRatio,
@@ -23,6 +47,13 @@ export function ProfileScreen() {
     achievements,
     completeNextTopic,
   } = useLearningProgress();
+
+  const { bookmarks } = useBookmarks();
+  const learningHistory = legalTopicsService.getAllTopics().slice(0, 3);
+
+  const selectedAvatar =
+    AVATAR_OPTIONS.find((item) => item.id === (isEditing ? avatarId : profile.avatarId)) ??
+    AVATAR_OPTIONS[0];
 
   const hours = Math.floor(progress.totalLearningMinutes / 60);
   const mins = progress.totalLearningMinutes % 60;
@@ -35,12 +66,112 @@ export function ProfileScreen() {
         showsVerticalScrollIndicator={false}
       >
         <ScreenHeader
-          title="Learning Progress"
-          subtitle="Track your legal awareness milestones, streaks, and achievements."
+          title="Profile"
+          subtitle="Manage your account, track statistics, and review your learning journey."
         />
 
-        {/* Overall Progress Hero Card */}
+        {/* Editable User Profile Card */}
         <FadeInView>
+          <AppCard style={styles.profileCard}>
+            <View style={styles.profileHeader}>
+              <IconBadge
+                name={selectedAvatar.icon}
+                size={30}
+                containerSize={64}
+                color={COLORS.skySoft}
+                backgroundColor={COLORS.primary}
+              />
+              <View style={styles.profileInfo}>
+                <Text style={styles.profileName}>{profile.name}</Text>
+                <Text style={styles.profileEmail}>{profile.email}</Text>
+              </View>
+              {!isEditing ? (
+                <Pressable
+                  style={styles.editButton}
+                  onPress={startEditing}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="create-outline" size={16} color={COLORS.primary} />
+                  <Text style={styles.editText}>Edit</Text>
+                </Pressable>
+              ) : null}
+            </View>
+
+            {savedMessage && !isEditing ? (
+              <Text style={styles.savedNote}>{savedMessage}</Text>
+            ) : null}
+
+            {isEditing ? (
+              <View style={styles.formWrap}>
+                <Text style={styles.fieldLabel}>Choose Profile Avatar</Text>
+                <View style={styles.avatarRow}>
+                  {AVATAR_OPTIONS.map((option) => {
+                    const active = avatarId === option.id;
+                    return (
+                      <Pressable
+                        key={option.id}
+                        style={[
+                          styles.avatarOption,
+                          active && styles.avatarOptionActive,
+                        ]}
+                        onPress={() => setAvatarId(option.id)}
+                        accessibilityRole="button"
+                      >
+                        <Ionicons
+                          name={option.icon}
+                          size={20}
+                          color={active ? COLORS.surface : COLORS.primary}
+                        />
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+                <Text style={styles.fieldLabel}>Full Name</Text>
+                <TextInput
+                  style={[styles.input, errors.name && styles.inputError]}
+                  value={nameInput}
+                  onChangeText={setNameInput}
+                  placeholder="Enter your name"
+                  placeholderTextColor={COLORS.textMuted}
+                />
+                {errors.name ? (
+                  <Text style={styles.errorText}>{errors.name}</Text>
+                ) : null}
+
+                <Text style={styles.fieldLabel}>Email Address</Text>
+                <TextInput
+                  style={[styles.input, errors.email && styles.inputError]}
+                  value={emailInput}
+                  onChangeText={setEmailInput}
+                  placeholder="you@example.com"
+                  placeholderTextColor={COLORS.textMuted}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+                {errors.email ? (
+                  <Text style={styles.errorText}>{errors.email}</Text>
+                ) : null}
+
+                <View style={styles.formActions}>
+                  <Pressable
+                    style={styles.cancelButton}
+                    onPress={cancelEditing}
+                    accessibilityRole="button"
+                  >
+                    <Text style={styles.cancelText}>Cancel</Text>
+                  </Pressable>
+                  <View style={styles.saveWrap}>
+                    <PrimaryButton label="Save Profile" onPress={saveProfile} />
+                  </View>
+                </View>
+              </View>
+            ) : null}
+          </AppCard>
+        </FadeInView>
+
+        {/* Overall Progress Hero Card */}
+        <FadeInView delay={60}>
           <View style={styles.heroCard}>
             <View style={styles.heroTopRow}>
               <View>
@@ -58,14 +189,11 @@ export function ProfileScreen() {
               trackColor={COLORS.primaryLight}
               fillColor={COLORS.sky}
             />
-            <Text style={styles.heroNote}>
-              Saved locally on your device • Keep going to unlock all badges!
-            </Text>
           </View>
         </FadeInView>
 
         {/* Key Stats 2x2 Grid */}
-        <FadeInView delay={80} style={styles.statsGrid}>
+        <FadeInView delay={100} style={styles.statsGrid}>
           <AppCard style={styles.statCard}>
             <IconBadge name="book-outline" size={20} containerSize={40} />
             <Text style={styles.statValue}>
@@ -95,8 +223,8 @@ export function ProfileScreen() {
           </AppCard>
         </FadeInView>
 
-        {/* Topic Completion Progress */}
-        <FadeInView delay={120}>
+        {/* Topic Completion */}
+        <FadeInView delay={130}>
           <AppCard style={styles.sectionCard}>
             <View style={styles.rowBetween}>
               <Text style={styles.cardTitle}>Topic Completion</Text>
@@ -113,9 +241,7 @@ export function ProfileScreen() {
                 />
               </View>
             ) : (
-              <Text style={styles.completeNote}>
-                All core topics completed!
-              </Text>
+              <Text style={styles.completeNote}>All core topics completed!</Text>
             )}
           </AppCard>
         </FadeInView>
@@ -144,13 +270,54 @@ export function ProfileScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Bookmarked Topics */}
+        <FadeInView delay={190}>
+          <View style={styles.rowBetween}>
+            <Text style={commonStyles.sectionTitle}>Bookmarked Topics</Text>
+            <Pressable onPress={() => navigation.navigate('SavedItems')}>
+              <Text style={styles.linkText}>Manage ({bookmarks.length})</Text>
+            </Pressable>
+          </View>
+          {bookmarks.slice(0, 2).map((item) => (
+            <AppCard key={item.id} style={styles.listCard}>
+              <IconBadge name="bookmark-outline" size={19} containerSize={40} />
+              <View style={styles.badgeTextWrap}>
+                <Text style={styles.badgeTitle}>{item.title}</Text>
+                <Text style={styles.badgeDesc} numberOfLines={1}>
+                  {item.subtitle}
+                </Text>
+              </View>
+            </AppCard>
+          ))}
+        </FadeInView>
+
+        {/* Learning History */}
+        <FadeInView delay={220}>
+          <Text style={commonStyles.sectionTitle}>Learning History</Text>
+          {learningHistory.map((topic) => (
+            <Pressable
+              key={topic.id}
+              onPress={() => navigation.navigate('TopicDetail', { topic })}
+            >
+              <AppCard style={styles.listCard}>
+                <IconBadge name={topic.icon} size={19} containerSize={40} />
+                <View style={styles.badgeTextWrap}>
+                  <Text style={styles.badgeTitle}>{topic.title}</Text>
+                  <Text style={styles.badgeDesc}>{topic.category} • {topic.readTime}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={COLORS.primary} />
+              </AppCard>
+            </Pressable>
+          ))}
+        </FadeInView>
+
         {/* Achievements */}
-        <FadeInView delay={200}>
+        <FadeInView delay={250}>
           <Text style={commonStyles.sectionTitle}>Achievements</Text>
           {achievements.map((badge) => (
             <AppCard
               key={badge.id}
-              style={[styles.badgeCard, !badge.unlocked && styles.badgeLocked]}
+              style={[styles.listCard, !badge.unlocked && styles.badgeLocked]}
             >
               <IconBadge
                 name={badge.icon}
@@ -177,6 +344,121 @@ export function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+  profileCard: {
+    marginBottom: SPACING.md,
+  },
+  profileHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  profileInfo: {
+    flex: 1,
+  },
+  profileName: {
+    fontSize: FONT_SIZES.lg,
+    fontWeight: '800',
+    color: COLORS.primary,
+  },
+  profileEmail: {
+    fontSize: FONT_SIZES.xs,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
+  editButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: COLORS.skySoft,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: SPACING.sm + 4,
+    paddingVertical: 6,
+  },
+  editText: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  savedNote: {
+    marginTop: SPACING.sm,
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '600',
+    color: COLORS.success,
+  },
+  formWrap: {
+    marginTop: SPACING.md,
+    paddingTop: SPACING.md,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+  fieldLabel: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.primary,
+    marginBottom: 6,
+    marginTop: SPACING.sm,
+  },
+  avatarRow: {
+    flexDirection: 'row',
+    gap: SPACING.sm,
+    marginBottom: SPACING.xs,
+  },
+  avatarOption: {
+    width: 44,
+    height: 44,
+    borderRadius: RADIUS.sm,
+    backgroundColor: COLORS.skySoft,
+    borderWidth: 1,
+    borderColor: COLORS.skyBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarOptionActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+  },
+  input: {
+    backgroundColor: COLORS.background,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.sm,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm + 2,
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.textPrimary,
+  },
+  inputError: {
+    borderColor: COLORS.danger,
+  },
+  errorText: {
+    marginTop: 4,
+    fontSize: FONT_SIZES.xs,
+    color: COLORS.danger,
+  },
+  formActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+    marginTop: SPACING.md,
+  },
+  cancelButton: {
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.md - 2,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.surface,
+  },
+  cancelText: {
+    fontSize: FONT_SIZES.sm,
+    fontWeight: '600',
+    color: COLORS.textSecondary,
+  },
+  saveWrap: {
+    flex: 1,
+  },
   heroCard: {
     backgroundColor: COLORS.primary,
     borderRadius: RADIUS.lg,
@@ -216,11 +498,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.skySoft,
   },
-  heroNote: {
-    marginTop: SPACING.sm + 2,
-    fontSize: FONT_SIZES.xs,
-    color: COLORS.skyBorder,
-  },
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -251,6 +528,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  linkText: {
+    fontSize: FONT_SIZES.xs,
+    fontWeight: '700',
+    color: COLORS.secondary,
+    marginBottom: SPACING.sm + 4,
   },
   cardTitle: {
     fontSize: FONT_SIZES.md,
@@ -318,7 +601,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.textSecondary,
   },
-  badgeCard: {
+  listCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
