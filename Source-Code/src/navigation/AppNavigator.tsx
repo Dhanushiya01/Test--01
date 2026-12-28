@@ -8,6 +8,8 @@ import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
 import { SplashScreen } from '../screens/SplashScreen';
+import { StudentResponsibilitiesScreen } from '../screens/StudentResponsibilitiesScreen';
+import { StudentResponsibilityDetailScreen } from '../screens/StudentResponsibilityDetailScreen';
 import { StudentRightDetailScreen } from '../screens/StudentRightDetailScreen';
 import { StudentRightsScreen } from '../screens/StudentRightsScreen';
 import { TopicDetailScreen } from '../screens/TopicDetailScreen';
@@ -86,6 +88,16 @@ export function AppNavigator() {
         name="StudentRightDetail"
         component={StudentRightDetailScreen}
         options={({ route }) => ({ title: route.params.right.title })}
+      />
+      <Stack.Screen
+        name="StudentResponsibilities"
+        component={StudentResponsibilitiesScreen}
+        options={{ title: 'Student Responsibilities' }}
+      />
+      <Stack.Screen
+        name="StudentResponsibilityDetail"
+        component={StudentResponsibilityDetailScreen}
+        options={({ route }) => ({ title: route.params.responsibility.title })}
       />
     </Stack.Navigator>
   );

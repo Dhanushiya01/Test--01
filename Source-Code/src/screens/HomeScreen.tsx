@@ -175,6 +175,33 @@ export function HomeScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Student Responsibilities Module Shortcut */}
+        <FadeInView delay={195} style={styles.sectionGap}>
+          <AppCard>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="checkmark-done-circle-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.secondary}
+                backgroundColor={COLORS.skySoft}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Student Responsibilities</Text>
+                <Text style={styles.quizSubtitle}>
+                  Discipline, attendance, integrity, safety, and digital conduct.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
+              <PrimaryButton
+                label="View Responsibilities"
+                onPress={() => navigation.navigate('StudentResponsibilities')}
+              />
+            </View>
+          </AppCard>
+        </FadeInView>
+
         {/* Categories */}
         <FadeInView delay={200} style={styles.sectionGap}>
           <View style={styles.sectionHeaderRow}>
