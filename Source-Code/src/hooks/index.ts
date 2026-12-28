@@ -1,3 +1,4 @@
+export { useBookmarks } from './useBookmarks';
 export { useDailyChallenge } from './useDailyChallenge';
 export { useDashboard } from './useDashboard';
 export { useLearningProgress } from './useLearningProgress';

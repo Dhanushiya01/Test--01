@@ -115,6 +115,14 @@ export type LearningProgress = {
   weeklyMinutes: number[];
 };
 
+export type BookmarkItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  type: 'topic' | 'definition' | 'material';
+  savedAt: string;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -134,4 +142,5 @@ export type RootStackParamList = {
   LegalDictionary: undefined;
   CategoryDetail: { category: AwarenessCategory };
   DailyChallenge: undefined;
+  SavedItems: undefined;
 };
