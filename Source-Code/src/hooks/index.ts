@@ -6,4 +6,5 @@ export { useLearningProgress } from './useLearningProgress';
 export { useLegalDictionary } from './useLegalDictionary';
 export { useLegalTopics } from './useLegalTopics';
 export { useQuiz } from './useQuiz';
+export { useSettings } from './useSettings';
 export { useUserProfile } from './useUserProfile';

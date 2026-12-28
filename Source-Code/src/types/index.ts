@@ -145,6 +145,16 @@ export type UserProfile = {
   avatarId: string;
 };
 
+export type ThemeMode = 'light' | 'dark';
+export type FontSizePreference = 'small' | 'medium' | 'large';
+
+export type AppSettings = {
+  themeMode: ThemeMode;
+  notificationsEnabled: boolean;
+  dailyReminderEnabled: boolean;
+  fontSize: FontSizePreference;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;
@@ -166,4 +176,5 @@ export type RootStackParamList = {
   DailyChallenge: undefined;
   SavedItems: undefined;
   GlobalSearch: undefined;
+  Settings: undefined;
 };
