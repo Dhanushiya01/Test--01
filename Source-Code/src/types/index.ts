@@ -139,6 +139,12 @@ export type SearchResultItem = {
   targetId: string;
 };
 
+export type UserProfile = {
+  name: string;
+  email: string;
+  avatarId: string;
+};
+
 export type RootTabParamList = {
   Home: undefined;
   Topics: undefined;

@@ -6,3 +6,4 @@ export { legalTopicsService } from './legalTopicsService';
 export { progressStorage } from './progressStorage';
 export { studentResponsibilitiesService } from './studentResponsibilitiesService';
 export { studentRightsService } from './studentRightsService';
+export { userProfileStorage } from './userProfileStorage';
