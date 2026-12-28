@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1B365D"
+      "backgroundColor": "#0F2A4A"
     },
     "ios": {
       "supportsTablet": true,
@@ -19,9 +19,14 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1B365D"
+        "backgroundColor": "#0F2A4A"
       },
+      "softwareKeyboardLayoutMode": "pan",
       "package": "com.learna.legalawareness"
+    },
+    "androidStatusBar": {
+      "backgroundColor": "#0F2A4A",
+      "barStyle": "light-content"
     },
     "web": {
       "favicon": "./assets/favicon.png"

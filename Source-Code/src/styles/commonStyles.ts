@@ -9,6 +9,9 @@ export const commonStyles = StyleSheet.create({
   screenContainer: {
     padding: SPACING.md,
     paddingBottom: SPACING.xl,
+    width: '100%',
+    maxWidth: 720,
+    alignSelf: 'center',
   },
   card: {
     backgroundColor: COLORS.surface,
