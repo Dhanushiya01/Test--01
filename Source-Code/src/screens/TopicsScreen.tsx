@@ -1,100 +1,124 @@
 import React from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-  CategoryBadge,
-  EmptyState,
-  FadeInView,
-  ScreenHeader,
-  SearchBar,
-  TopicCard,
-} from '../components';
-import { COLORS, FONT_SIZES, SPACING } from '../constants/theme';
-import { useLegalTopics } from '../hooks';
+import { Ionicons } from '@expo/vector-icons';
+import { FadeInView, IconBadge, ScreenHeader } from '../components';
+import { COLORS, FONT_SIZES, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import { awarenessCategoriesService } from '../services';
 import { commonStyles } from '../styles';
 import { RootStackParamList } from '../types';
-import { formatTopicCount } from '../utilities';
 
 type TopicsNavProp = NativeStackNavigationProp<RootStackParamList>;
 
 export function TopicsScreen() {
   const navigation = useNavigation<TopicsNavProp>();
-  const {
-    topics,
-    categories,
-    searchQuery,
-    setSearchQuery,
-    selectedCategory,
-    setSelectedCategory,
-  } = useLegalTopics();
+  const categories = awarenessCategoriesService.getAll();
 
   return (
     <SafeAreaView style={commonStyles.safeArea} edges={['top']}>
       <FlatList
-        data={topics}
+        data={categories}
         keyExtractor={(item) => item.id}
         contentContainerStyle={commonStyles.screenContainer}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <FadeInView>
             <ScreenHeader
-              title="Legal Topics"
-              subtitle="Browse essential guides covering everyday rights and responsibilities."
+              title="Legal Categories"
+              subtitle="Explore 8 organized legal awareness areas tailored for students in India."
             />
-            <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.filterRow}
-            >
-              {categories.map((category) => (
-                <CategoryBadge
-                  key={category}
-                  label={category}
-                  active={selectedCategory === category}
-                  onPress={() => setSelectedCategory(category)}
-                />
-              ))}
-            </ScrollView>
-            <View style={styles.resultRow}>
-              <Text style={styles.resultText}>{formatTopicCount(topics.length)}</Text>
-            </View>
           </FadeInView>
         }
         renderItem={({ item, index }) => (
-          <FadeInView delay={Math.min(index * 60, 240)}>
-            <TopicCard
-              topic={item}
-              onPress={() => navigation.navigate('TopicDetail', { topic: item })}
-            />
+          <FadeInView delay={Math.min(index * 50, 250)}>
+            <Pressable
+              style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+              onPress={() =>
+                navigation.navigate('CategoryDetail', { category: item })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${item.title}`}
+            >
+              <IconBadge name={item.icon} size={23} containerSize={48} />
+              <View style={styles.content}>
+                <Text style={styles.title}>{item.title}</Text>
+                <Text style={styles.summary} numberOfLines={2}>
+                  {item.summary}
+                </Text>
+                <View style={styles.metaRow}>
+                  <Ionicons
+                    name="time-outline"
+                    size={13}
+                    color={COLORS.textMuted}
+                  />
+                  <Text style={styles.meta}>{item.readTime}</Text>
+                </View>
+              </View>
+              <View style={styles.arrowWrap}>
+                <Ionicons
+                  name="chevron-forward"
+                  size={18}
+                  color={COLORS.primary}
+                />
+              </View>
+            </Pressable>
           </FadeInView>
         )}
-        ListEmptyComponent={
-          <EmptyState
-            title="No topics found"
-            message="Try adjusting your search query or selecting another legal category."
-          />
-        }
       />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  filterRow: {
-    gap: SPACING.sm,
-    paddingVertical: SPACING.md,
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    marginBottom: SPACING.sm + 4,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    gap: SPACING.md,
+    ...SHADOWS.sm,
   },
-  resultRow: {
-    marginBottom: SPACING.sm,
+  cardPressed: {
+    opacity: 0.92,
+    transform: [{ scale: 0.985 }],
   },
-  resultText: {
+  content: {
+    flex: 1,
+  },
+  title: {
+    fontSize: FONT_SIZES.md,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  summary: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.textSecondary,
+    marginTop: 4,
+    lineHeight: 19,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 8,
+  },
+  meta: {
     fontSize: FONT_SIZES.xs,
-    fontWeight: '600',
     color: COLORS.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    fontWeight: '500',
+  },
+  arrowWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.skySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
