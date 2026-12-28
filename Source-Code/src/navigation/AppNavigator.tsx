@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/theme';
 import { HomeScreen } from '../screens/HomeScreen';
+import { LegalDictionaryScreen } from '../screens/LegalDictionaryScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { QuizScreen } from '../screens/QuizScreen';
@@ -98,6 +99,11 @@ export function AppNavigator() {
         name="StudentResponsibilityDetail"
         component={StudentResponsibilityDetailScreen}
         options={({ route }) => ({ title: route.params.responsibility.title })}
+      />
+      <Stack.Screen
+        name="LegalDictionary"
+        component={LegalDictionaryScreen}
+        options={{ title: 'Legal Dictionary' }}
       />
     </Stack.Navigator>
   );

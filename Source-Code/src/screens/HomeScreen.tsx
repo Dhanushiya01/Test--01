@@ -202,6 +202,33 @@ export function HomeScreen() {
           </AppCard>
         </FadeInView>
 
+        {/* Legal Dictionary Module Shortcut */}
+        <FadeInView delay={200} style={styles.sectionGap}>
+          <AppCard>
+            <View style={styles.quizRow}>
+              <IconBadge
+                name="book-outline"
+                size={24}
+                containerSize={48}
+                color={COLORS.primary}
+                backgroundColor={COLORS.skySoft}
+              />
+              <View style={styles.quizTextWrap}>
+                <Text style={styles.quizTitle}>Legal Dictionary</Text>
+                <Text style={styles.quizSubtitle}>
+                  Simple definitions and examples of key legal terms in India.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.quizButtonWrap}>
+              <PrimaryButton
+                label="Open Dictionary"
+                onPress={() => navigation.navigate('LegalDictionary')}
+              />
+            </View>
+          </AppCard>
+        </FadeInView>
+
         {/* Categories */}
         <FadeInView delay={200} style={styles.sectionGap}>
           <View style={styles.sectionHeaderRow}>
